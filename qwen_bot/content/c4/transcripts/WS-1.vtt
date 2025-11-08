@@ -1,0 +1,3526 @@
+WEBVTT
+
+1
+00:00:14.790 --> 00:00:16.880
+hugo bowne-anderson: Welcome, everyone.
+
+2
+00:00:17.110 --> 00:00:24.890
+hugo bowne-anderson: Hugo Bowne, Anderson here, and… My friend and colleague and co-instructor, Stefan Crouchy. What's up, Stefan?
+
+3
+00:00:25.170 --> 00:00:27.440
+Stefan Krawczyk: Hey, Hugo, how's it again? Long time.
+
+4
+00:00:27.440 --> 00:00:31.180
+hugo bowne-anderson: It has been a while. Are you in sunny San Francisco?
+
+5
+00:00:31.510 --> 00:00:33.720
+hugo bowne-anderson: Yeah, totally, yeah. Cool.
+
+6
+00:00:33.950 --> 00:00:35.359
+Stefan Krawczyk: Yeah, it is sunny outside.
+
+7
+00:00:35.710 --> 00:00:49.340
+hugo bowne-anderson: Lovely! I'm in sunny Sydney and Australia, and it's also wonderfully sunny here. It's great to see so many familiar and friendly faces as well, and a bunch of people who turned up to our optional onboarding
+
+8
+00:00:49.450 --> 00:01:07.140
+hugo bowne-anderson: session. But without further ado, I'd love to welcome you all to Building AI applications for data scientists and software engineers. Those who are able to turn their camera on, that would be great. It's always wonderful to see
+
+9
+00:01:07.410 --> 00:01:26.119
+hugo bowne-anderson: curious, interested, and excited faces, and questioning faces as well. And microphones off, unless you're asking a question, would be fantastic also. So we're just gonna wait one more minute, to allow just a few more people to…
+
+10
+00:01:26.590 --> 00:01:33.360
+hugo bowne-anderson: to turn up, those stragglers, those latecomers, no, it's just a couple of minutes, but I've also…
+
+11
+00:01:33.410 --> 00:01:39.920
+hugo bowne-anderson: turned off the chat in Zoom, and we're gonna have all conversation in Discord.
+
+12
+00:01:39.920 --> 00:01:58.350
+hugo bowne-anderson: And for those of you who haven't joined the Discord yet, the instructions are in your emails, and just shoot… reply to any of the number of emails I've sent you. If you're… if you can't figure out how to get into Discord, and myself and Brad and Pastor and the Builders in Residence will… will help you, do so.
+
+13
+00:01:58.360 --> 00:02:15.569
+hugo bowne-anderson: We do that because Zoom conversations are lost, except within the Zoom interface, so being able to continue the conversation on Discord is wonderfully useful for all of us, and I'll say a bit more about that as we jump in.
+
+14
+00:02:15.570 --> 00:02:18.810
+hugo bowne-anderson: For those who've just joined the call,
+
+15
+00:02:18.860 --> 00:02:37.899
+hugo bowne-anderson: a very excited welcome to, building AI applications for data scientists and software engineers, and for those, from Australia or from the Antipodes, I apologize for saying data, we all know the real world is data, but I was living
+
+16
+00:02:37.940 --> 00:02:48.139
+hugo bowne-anderson: On another continent for too long. Also, when you say data with an Australian accent, it almost sounds like a surrealist movement, because we turn our T's to D's as well.
+
+17
+00:02:48.240 --> 00:02:55.719
+hugo bowne-anderson: But enough on the surrealism of the terms we're using. I… I just want to make sure, can people see my screen?
+
+18
+00:02:57.450 --> 00:02:58.360
+hugo bowne-anderson: Awesome.
+
+19
+00:02:58.560 --> 00:03:18.919
+hugo bowne-anderson: We're going to enter slideshow mode, and the first workshop, we're going to be talking about the foundations of LLM software and evaluation-driven development. And you'll see in this figure already a bunch of things that we're going to jump into in this course, and this is the software development lifecycle that we're particularly interested in, and
+
+20
+00:03:19.260 --> 00:03:33.260
+hugo bowne-anderson: Later in this workshop, we'll chat briefly about the differences between this and quote-unquote traditional software development, and we're going to spend some time in slides, then have a chat, and then move to code today. And I'll say a bit more about the structure in a second. I just…
+
+21
+00:03:33.350 --> 00:03:51.080
+hugo bowne-anderson: Wanted to say a bit about me. I'm Hugo. For those that don't know, my background is in biology and maths and physics. And then I moved to industry, where I've done, you know, for the best part of a decade now, a bunch of
+
+22
+00:03:51.080 --> 00:04:10.249
+hugo bowne-anderson: data science and machine learning, both on the product side, the content side, the education side, at Datacamp originally, and then doing a lot of, work in the SciPy and PI data stack. Done a lot of developer relations and education, running those functions at Coiled and Out of Bounds, which are…
+
+23
+00:04:11.760 --> 00:04:31.240
+hugo bowne-anderson: companies that really founded upon a lot of the tools we work with in this course, the Pi Data Stack++ and the Ops Stack. I also have a couple of podcasts where I talk about all of these things happening in the space, and I'm a builder, a consultant, a writer, educator, and I went freelance maybe…
+
+24
+00:04:31.240 --> 00:04:35.210
+hugo bowne-anderson: a year and a half ago, I was just too excited to work
+
+25
+00:04:35.210 --> 00:04:52.159
+hugo bowne-anderson: with one company, and started chatting with Stefan, who I've known for several years, and we've worked together before. And we taught a workshop together, which actually, last year, which turned into this course, and now we're running the fourth cohort of this. So, Stefan, maybe you could say a few words.
+
+26
+00:04:52.320 --> 00:05:17.279
+Stefan Krawczyk: Yeah. Hi, everyone. Yeah, so I'm… my background is computer science, machine learning, kind of AI, you know, classic AI, was what I, kind of, grew up with at Stanford, so classic NLP, so I've seen, kind of, the, the journey of the last decade of, kind of, how AI has changed things, and along the way, I've gone to… had, kind of, you know, growth in full-stack, kind of, roles, initially at, like, LinkedIn and Nextdoor, then
+
+27
+00:05:17.280 --> 00:05:18.560
+Stefan Krawczyk: Transitioned into more…
+
+28
+00:05:18.560 --> 00:05:29.510
+Stefan Krawczyk: got a machine learning, building first version of data warehouse, going to an NLP inter… for enterprise startup at Crash and Burn, then at Stitchforix, building out the, kind of, MLOps platform.
+
+29
+00:05:29.660 --> 00:05:54.590
+Stefan Krawczyk: At SysWorks, we… I built a, a tool called Hamilton, open-sourced it, and then started a company around it called DagWorks. We did YC and kind of Stadex, and we're effectively competing, with, you know, Langchain and Llama Index. We came up with a second framework called Burr, so Hamilton and Burr, if you know your American history, you'll get the reference. But effectively, yeah, I have a chip on my shoulder still, but, like, you know, maybe some
+
+30
+00:05:54.590 --> 00:06:07.339
+Stefan Krawczyk: slightly ahead of our time, but effectively, we were, some of the stuff we're talking about in the course is basically some of the, stuff that we were trying to build for there, and so, got acquired into Salesforce, and so,
+
+31
+00:06:07.620 --> 00:06:31.209
+Stefan Krawczyk: At Salesforce, I'm leading, kind of, the… what's called Agent Graph, which is part of the core, kind of, engine with what Salesforce is trying to build, so for those of you who don't know, Salesforce is a large company, but it also has a developer platform, and so there… you could go build agents on top of Salesforce, and so that's where I find myself today. And so, I bring the operational productionization more aspect and, kind of, you know, things to the conversation, so…
+
+32
+00:06:31.210 --> 00:06:42.809
+Stefan Krawczyk: I have a couple of sessions with me, but otherwise, you know, Hugh will be the main person, and so… but I'll be on Discord and stuff, so excited to see what you'll build by the end of this.
+
+33
+00:06:43.370 --> 00:06:50.349
+hugo bowne-anderson: Awesome, thank you so much, Stefan. And you may have noticed we have similar accents, and that may not be a coincidence.
+
+34
+00:06:50.820 --> 00:07:15.769
+hugo bowne-anderson: I also want to say a bit about our wonderful builders in residence, who are four people who have just been part of this community and part of this course at least once before, if not several times, and they're here to help, and I'll say a few more words about how they're here to help, but Jose, I call him J.O, is a senior AI engineer working on voice AI here in Sydney, and has worked in ML and AI engineering and consulting after working
+
+35
+00:07:15.770 --> 00:07:32.330
+hugo bowne-anderson: in classic software engineering for years. This is his second time in the course. Natalia is a VP of data science at Eon, a healthcare company. Previously, in a former life, she was a quant on Wall Street, then got into computational linguistics for 10 years.
+
+36
+00:07:32.330 --> 00:07:44.320
+hugo bowne-anderson: and has worked in the healthcare space for 6 years. This is the third time Natalia is involved in the course, and I'll say one thing I really, really value about Natalia is she…
+
+37
+00:07:44.320 --> 00:08:06.889
+hugo bowne-anderson: brings a lot of skepticism, at least in my experience, towards using LLMs and AI, and is very serious about using the right tool for the job. And with her background in natural language processing, she brings a lot of expertise in what you can do, you know, in using classic NLP techniques for cheaper and lower latency than necessarily using LLMs for anything.
+
+38
+00:08:06.890 --> 00:08:07.840
+hugo bowne-anderson: for everything.
+
+39
+00:08:07.840 --> 00:08:10.379
+hugo bowne-anderson: Let's have Brad Morris, who's here in,
+
+40
+00:08:10.380 --> 00:08:30.070
+hugo bowne-anderson: New South Wales, Australia as well, who's worked in communications, marketing, sales teams, from enterprise B2B to fintech. He took a sabbatical a while ago to become an AI builder and just hasn't looked back, and he's actually building a new kind of knowledge management system, which I hope he'll share some things about during the course. This is his third time in the course.
+
+41
+00:08:30.070 --> 00:08:46.280
+hugo bowne-anderson: Pastor Soto is a medical doctor and machine learning engineer in Venezuela, and Pastor actually graduated at the end of our last cohort, which he worked on, and he's joining us for a third time as well. So, these four builders in residence are here to support
+
+42
+00:08:46.280 --> 00:08:53.689
+hugo bowne-anderson: all of your questions, as Stephan and I are, everything in Discord, and they're also going to be running some Builders Clubs that are,
+
+43
+00:08:53.830 --> 00:09:18.349
+hugo bowne-anderson: distinct from the workshops, which are optional, we'll include the recordings afterwards, but feel free to join, and really, like, hack things out with them as well. And this is a photo of us having a good time on a call recently. Unfortunately, Stefan couldn't make it, but I, with my wonderful photoshopping skills, I photoshopped him in, and he looks definitely, not a face for radio like the one that he's…
+
+44
+00:09:18.350 --> 00:09:20.180
+hugo bowne-anderson: hiding, or a Facebook podcasting.
+
+45
+00:09:21.030 --> 00:09:25.580
+hugo bowne-anderson: So, I just wanted to give a bit of structure to this, this workshop.
+
+46
+00:09:25.680 --> 00:09:31.680
+hugo bowne-anderson: For the first 15 minutes or so, we're gonna have a welcome, as we're doing, and some setup.
+
+47
+00:09:31.700 --> 00:09:33.010
+hugo bowne-anderson: And…
+
+48
+00:09:33.010 --> 00:09:56.010
+hugo bowne-anderson: Those who've done the onboarding, we're not redoing all of that, but we're just gonna… I'm just gonna say a bunch of things to set the scene, and so the first 15 minutes will be a bit slower than it will be in other workshops, but that's really in order to set the scene for everyone. Then, as I said before, we're going to get into some slides, and I'm gonna kind of give you a conceptual introduction to what it's like to get into proof-of-concept purgatory, and then…
+
+49
+00:09:56.010 --> 00:10:01.449
+hugo bowne-anderson: move into the solution to this, which is the AI and LLM software development lifecycle.
+
+50
+00:10:01.450 --> 00:10:15.530
+hugo bowne-anderson: Then we're gonna have some questions, and if there are any, like, questions that need… that really require answering in real time while I'm presenting, one of the builders in residence will turn the microphone on and let me know if you ask in Discord. But…
+
+51
+00:10:15.710 --> 00:10:28.419
+hugo bowne-anderson: If that doesn't happen, we'll have all questions, we'll have 10 or so minutes of questions after the slides, then we'll have a short break for 5 minutes, then we're gonna jump into GitHub, and then we'll have questions, and then we'll… then we'll wrap up.
+
+52
+00:10:28.950 --> 00:10:31.860
+hugo bowne-anderson: So… Welcome and setup!
+
+53
+00:10:32.440 --> 00:10:36.590
+hugo bowne-anderson: I think most people have a sense of what this course is, but I thought, to be explicit.
+
+54
+00:10:36.940 --> 00:10:51.979
+hugo bowne-anderson: It's a practical first principles approach to building AI-powered applications and LLM-powered applications. We're focusing on workflows, iteration, and hands-on development. It's also a space to learn how to build production-grade systems that scale beyond proof of concepts and demos.
+
+55
+00:10:51.980 --> 00:11:03.459
+hugo bowne-anderson: And it's a deep dive into the principles that really underlie the software development lifecycle, really coming to terms with non-determinism, that you can give the same input, and it will give wildly different outputs.
+
+56
+00:11:03.460 --> 00:11:21.579
+hugo bowne-anderson: Well, on top of that, when you serve these things to users, you get a lot of different inputs you didn't expect as well, so you've kind of got non-determinism on both sides, right? But non-determinism, the importance of observability, testing, and evaluation, and these are the backbones of robust AI systems.
+
+57
+00:11:21.580 --> 00:11:29.900
+hugo bowne-anderson: It will also be an opportunity to learn from practitioners and builders, so we have a series of guest lectures and workshops from Ravin Kumar.
+
+58
+00:11:29.970 --> 00:11:34.220
+hugo bowne-anderson: At Google DeepMind, who… I… we're figuring out.
+
+59
+00:11:34.220 --> 00:11:58.940
+hugo bowne-anderson: exactly what he'll talk about, but he worked on Notebook LM and Mariner, for example, so we're thinking maybe he'll come and talk about the development of those. He also works on all the open-weight Gemma models, so we might do a bit of discussion on that as well. We'll chat with Samuel Colvin from Pydantic, who's kindly supplied credits for everyone to use Pydantic LogFire as well. We'll say a bit more about credits in a second. Jeff Huber from Chroma Cloud.
+
+60
+00:11:58.940 --> 00:12:01.000
+hugo bowne-anderson: And many more, guests.
+
+61
+00:12:01.910 --> 00:12:10.159
+hugo bowne-anderson: I also wanted to just give a sense of what this course isn't. So, it won't be, and can't be, a deep dive into every LLM tool
+
+62
+00:12:10.160 --> 00:12:23.780
+hugo bowne-anderson: or trend, right? We'll use a variety of tools to build agents and RAG systems, embeddings, and more, but the focus is on workflows, not tools. Having said that, if you have questions that you want to bring to Builders Club, or ask in Discord.
+
+63
+00:12:23.840 --> 00:12:28.499
+hugo bowne-anderson: about a variety of tools. We're happy to support that in any way we can.
+
+64
+00:12:29.390 --> 00:12:43.219
+hugo bowne-anderson: Also, it isn't a plug-and-play AI recipe book, because these things… that thing actually can't exist, because all systems are different, right? But what you'll learn is how to iterate, debug, and adapt, not just follow templates.
+
+65
+00:12:43.760 --> 00:12:52.860
+hugo bowne-anderson: It also might be a coding and API masterclass. We'll be using Python throughout, but the focus is on how to build AI systems, and…
+
+66
+00:12:52.880 --> 00:13:12.499
+hugo bowne-anderson: I mean, it will become clear, there's going to be a whole bunch of Python code, but getting into the nitty-gritty of all the different APIs is something that isn't the best use of workshop time, so some code will show you, and we'll be here to support understanding it afterwards, but with a view on building and understanding systems thinking, it won't have a supreme focus on code.
+
+67
+00:13:13.130 --> 00:13:21.180
+hugo bowne-anderson: It also isn't a hyperscaled, load balance, multi-agent guide. It's really about getting you moving, not solving every scaling challenge.
+
+68
+00:13:22.510 --> 00:13:24.700
+hugo bowne-anderson: A bit on course structure, so…
+
+69
+00:13:24.730 --> 00:13:39.939
+hugo bowne-anderson: Each week includes two two-hour workshops. These should all be in your calendar. Sometimes Maven didn't add them. I sent an email and posted in Discord about how to add them. Let me know if they haven't appeared. We'll also have, guest speakers, guest workshops,
+
+70
+00:13:39.940 --> 00:13:48.630
+hugo bowne-anderson: optional weekly builders clubs, and all the guest sessions are optional. Everything can be viewed asynchronously.
+
+71
+00:13:48.670 --> 00:14:02.870
+hugo bowne-anderson: And even the two-hour… if you want to view the two-hour workshops asynchronously, feel free to do that. And the reason I'm saying they're optional is they're the core curriculum, essentially, right? But they can be viewed asynchronously.
+
+72
+00:14:03.790 --> 00:14:23.070
+hugo bowne-anderson: Join the course Discord, if you haven't. That's where all the conversations will take place. Use threading in Discord to keep it somewhat tidy, and the way you do that is, when you see a message, hover over the right of the message and click the three dots and create thread. And then you can reply, reply there.
+
+73
+00:14:23.370 --> 00:14:42.850
+hugo bowne-anderson: And we'll also have optional homework, but feel free to work on your own projects instead. And with the homework, we'll create channels in Discord as we set the homework. At the Builders Club, builders will be happy to help with the homework. We've also created a Look What I Built channel, which, in previous cohorts, people have shared a whole variety of things.
+
+74
+00:14:43.630 --> 00:14:44.460
+hugo bowne-anderson: So…
+
+75
+00:14:44.700 --> 00:14:52.639
+hugo bowne-anderson: At 3.30 this morning, I was having a chat with Claude. I'm shifting my sleeping cycle around, because I'm working US hours this week.
+
+76
+00:14:52.950 --> 00:15:09.259
+hugo bowne-anderson: But I decided I wanted to have a little Python theme, and this is what Claude and I came up with in the wee hours, to just give a sense of how we're moving through the course. And there'll be more of this, more on this in the course wiki, but today we're talking about the software development lifecycle.
+
+77
+00:15:09.280 --> 00:15:15.699
+hugo bowne-anderson: In Workshop 2, we're going to start thinking about the levers you can pull to improve your app. So, APIs and prompt engineering.
+
+78
+00:15:16.380 --> 00:15:24.860
+hugo bowne-anderson: In Workshop 3, we'll jump into evaluation, iteration, and observability, which is key, really, to guide your product development
+
+79
+00:15:25.280 --> 00:15:27.029
+hugo bowne-anderson: And know what levers to pull.
+
+80
+00:15:27.200 --> 00:15:34.740
+hugo bowne-anderson: In Workshop 4, we'll be working through testing apps in development and production, and that's when Stefan, with all of his expertise, will lead.
+
+81
+00:15:34.740 --> 00:15:51.720
+hugo bowne-anderson: In Workshop 5, we'll get into retrieval, augmented generation, and vector stores, so this is giving LLMs context, essentially, in order to answer things correctly. Then we'll move into two workshops on agents and multimodal systems. So workshop 6 will be on…
+
+82
+00:15:51.720 --> 00:15:53.240
+hugo bowne-anderson: Building AI agents.
+
+83
+00:15:53.570 --> 00:16:04.890
+hugo bowne-anderson: 7 on multimodal and multi-agentic systems, and in workshop 8, we'll be doing fine-tuning, and Stefan will lead a session, really, on a lot of different considerations. In production, AI.
+
+84
+00:16:06.180 --> 00:16:09.940
+hugo bowne-anderson: So… A final word on how to be successful in this course.
+
+85
+00:16:11.130 --> 00:16:15.079
+hugo bowne-anderson: Build as much as possible, test things, experiment, communicate.
+
+86
+00:16:15.340 --> 00:16:16.689
+hugo bowne-anderson: Chat with each other.
+
+87
+00:16:17.010 --> 00:16:18.780
+hugo bowne-anderson: Over-asked questions.
+
+88
+00:16:19.880 --> 00:16:28.799
+hugo bowne-anderson: There are no silly questions at all, particularly in a space which is moving so quickly. Do this on Discord, and also feel free to do it… do it elsewhere.
+
+89
+00:16:28.810 --> 00:16:41.160
+hugo bowne-anderson: And I'll say a bit, whether you want to write blog posts about things that are working, things that aren't, these are great ways to clarify your ideas and start conversations. Come to the Builders Clubs, if you're able to, or catch up on them afterwards.
+
+90
+00:16:42.100 --> 00:17:01.880
+hugo bowne-anderson: If you have the time, write publicly. I really think that to clarify one's ideas, particularly in a space where so many things are happening, whether it's even just, like, a Twitter thread or a LinkedIn post, I'd encourage you to put as many ideas out there as possible about what you're learning and what you're building. Now, this is also, like.
+
+91
+00:17:02.180 --> 00:17:20.760
+hugo bowne-anderson: you know, take it with a grain of salt, but career advice. I can tell you, in all my years of hiring across different places in tech, one differentiator is people who've published, as opposed to a resume, listing projects, and that type of stuff, and seeing them contribute to external projects as well.
+
+92
+00:17:20.780 --> 00:17:30.760
+hugo bowne-anderson: If you do put something publicly, add your own perspective. So, I'd ask that you don't share the exact notebooks or code, but there are only so many ways
+
+93
+00:17:31.050 --> 00:17:44.610
+hugo bowne-anderson: to solve a problem, to be honest, so remixing is totally encouraged. And if you do post on the socials, tag me so I can reshare. So I'm at Hugo Bowne on Twitter, and Hugo Bowne Anderson on LinkedIn.
+
+94
+00:17:44.790 --> 00:17:48.970
+hugo bowne-anderson: The Maven platform.
+
+95
+00:17:49.880 --> 00:17:58.830
+hugo bowne-anderson: All workshops and guest session recordings will be there. You don't have to do anything else there. I've… people who have taken Maven courses before,
+
+96
+00:17:58.830 --> 00:18:14.250
+hugo bowne-anderson: may know the, like, the community platform there, which Maven has done a wonderful job at in a lot of ways, but we're running everything on Discord in the spirit of having observability and taking control of everything that happens.
+
+97
+00:18:14.330 --> 00:18:22.460
+hugo bowne-anderson: I was able to turn off the community. There is no way for me to turn off emails that… from Maven, not from me, that say, reminder, coursework due.
+
+98
+00:18:22.550 --> 00:18:25.349
+hugo bowne-anderson: So, just ignore those emails.
+
+99
+00:18:25.600 --> 00:18:30.720
+hugo bowne-anderson: And, and ping me if there are any, any issues, any issues with that.
+
+100
+00:18:31.700 --> 00:18:38.620
+hugo bowne-anderson: We'll soon provide instructions on how to get, redeem your credits, and any questions there, please put them in the credits channel.
+
+101
+00:18:39.770 --> 00:18:40.960
+hugo bowne-anderson: I,
+
+102
+00:18:41.410 --> 00:19:06.230
+hugo bowne-anderson: do your best to not email me, to not message me on LinkedIn, to not send me Instagram DMs, just because I can't keep up to date with all those things. And that's a half-joke. I did have someone in the last cohort message me on Instagram, and the point is that I'm not always on top of emails, particularly when running this course, so you'll likely get a far quicker reply from me or someone else if you post any questions in the channel. But we've got a whole bunch of really
+
+103
+00:19:06.230 --> 00:19:11.200
+hugo bowne-anderson: Wonderful, providers, providing credits for you to build with, during, during this course.
+
+104
+00:19:12.100 --> 00:19:16.869
+hugo bowne-anderson: And on top of that, we're gonna be using Zoom, and I know it's…
+
+105
+00:19:17.240 --> 00:19:26.849
+hugo bowne-anderson: you know, a certain number of tools, but each one really has its own important affordances. Zoom for live sessions and workshops, Discord for…
+
+106
+00:19:27.040 --> 00:19:28.330
+hugo bowne-anderson: I think…
+
+107
+00:19:28.590 --> 00:19:46.939
+hugo bowne-anderson: chat, announcements, Q&A, GitHub and CoSpaces for all the code, and Google Drive for supporting material, and I've linked to those things. And in the course guide and wiki, that will be the single source of truth, and you can find all, all those links
+
+108
+00:19:47.190 --> 00:19:56.359
+hugo bowne-anderson: in… I put… I'm sorry, I need to get my screen back. I put,
+
+109
+00:19:59.450 --> 00:20:05.959
+hugo bowne-anderson: a Discord, thread, giving all those links, and if anyone has any questions about any of that, we can…
+
+110
+00:20:06.200 --> 00:20:11.939
+hugo bowne-anderson: We can then, answer them. I… just give me one second, because my screen has disappeared.
+
+111
+00:20:12.860 --> 00:20:14.430
+hugo bowne-anderson: I'm just going to get it back.
+
+112
+00:20:16.860 --> 00:20:18.200
+hugo bowne-anderson: Apologies for that.
+
+113
+00:20:21.770 --> 00:20:22.960
+hugo bowne-anderson: Here we go.
+
+114
+00:20:26.890 --> 00:20:27.800
+hugo bowne-anderson: Okay.
+
+115
+00:20:35.790 --> 00:20:37.370
+hugo bowne-anderson: Good. We're back.
+
+116
+00:20:48.940 --> 00:20:52.220
+hugo bowne-anderson: All right. Could someone just give me a thumb up that you can see my screen again?
+
+117
+00:20:53.710 --> 00:20:54.880
+hugo bowne-anderson: Fantastic.
+
+118
+00:20:55.980 --> 00:21:01.529
+hugo bowne-anderson: Beautiful. And just… we've already kind of gone through most of this, but shared commitments?
+
+119
+00:21:02.160 --> 00:21:09.640
+hugo bowne-anderson: Course works best when everyone's engaged and present. If possible, keep your camera on. Helps us teach better when we can, see, who we're working with.
+
+120
+00:21:10.050 --> 00:21:16.090
+hugo bowne-anderson: Keep your microphone off unless you're speaking. Add questions early… ask questions early and often. We… we love participation.
+
+121
+00:21:16.370 --> 00:21:26.749
+hugo bowne-anderson: And help each other out on Discord. You're building with amazing peers, and I mean, most of you have introduced yourself in Discord, and I think 90% of people who've enrolled are there.
+
+122
+00:21:26.750 --> 00:21:40.229
+hugo bowne-anderson: But, I mean, Brad and Pastor and I were looking just through all the amazing work you're all doing, so if you haven't looked at what everyone else is up to, and everyone from around the world here, I very much encourage you to.
+
+123
+00:21:41.330 --> 00:21:44.070
+hugo bowne-anderson: So… All that having been said.
+
+124
+00:21:44.270 --> 00:21:50.359
+hugo bowne-anderson: It's time to jump into… into the… the real, meat of it. So…
+
+125
+00:21:50.510 --> 00:21:58.949
+hugo bowne-anderson: We're first going to talk about AI proof-of-concept purgatory, or demo-itis, right? Where demos are easy to spin up, but then…
+
+126
+00:21:59.010 --> 00:22:14.779
+hugo bowne-anderson: getting software that actually works, with LMs involved, can be pretty tough, which is why we're all here. Then we're going to talk about the basics of evaluating AI system performance, which will lead us into thinking through first principles for AI software development and the AI software development lifecycle.
+
+127
+00:22:15.130 --> 00:22:15.910
+hugo bowne-anderson: Right?
+
+128
+00:22:16.400 --> 00:22:18.750
+hugo bowne-anderson: So, proof of concept purgatory.
+
+129
+00:22:19.650 --> 00:22:27.000
+hugo bowne-anderson: This is a figure I created to try to, like, reason through a big difference we're seeing here. So.
+
+130
+00:22:27.480 --> 00:22:28.540
+hugo bowne-anderson: on this…
+
+131
+00:22:28.870 --> 00:22:41.289
+hugo bowne-anderson: line. As a function of time, we've plotted excitement, and it's slightly tongue-in-cheek, and I apologize to scientists that I haven't, don't have units on my axes, but when you build traditional software,
+
+132
+00:22:41.580 --> 00:22:45.140
+hugo bowne-anderson: you're not that… it's not that exciting at the start. You start with a hello world.
+
+133
+00:22:45.330 --> 00:22:48.480
+hugo bowne-anderson: Maybe add some features, add unit tests.
+
+134
+00:22:48.750 --> 00:22:55.139
+hugo bowne-anderson: Start getting users, scale and optimize, load balance, and as you build, more and more, things get more and more exciting.
+
+135
+00:22:56.030 --> 00:23:03.399
+hugo bowne-anderson: But with AI, this curve's flipped entirely. You get an incredible, flashy demo at first, right?
+
+136
+00:23:03.630 --> 00:23:04.540
+hugo bowne-anderson: And then…
+
+137
+00:23:05.350 --> 00:23:15.180
+hugo bowne-anderson: Then I go to share with Brad or Natalia, and it's like, oh, wait, that doesn't work, that doesn't do what I thought it… did I even think it did anything? What was I trying to do?
+
+138
+00:23:15.860 --> 00:23:22.159
+hugo bowne-anderson: And then suddenly someone says, look, it's just saying all this stuff that's wrong, and we're dealing with hallucinations.
+
+139
+00:23:22.840 --> 00:23:25.479
+hugo bowne-anderson: And if I've used some, like, large framework, I…
+
+140
+00:23:25.730 --> 00:23:41.119
+hugo bowne-anderson: I can't even inspect the system at that point, right? I can't even see what prompt's being sent to the LLM, so observability and monitoring is challenging, and… and then, if these aren't enough, there's no way it's integrating with my enterprise stack currently, so we… we get this, you know.
+
+141
+00:23:41.350 --> 00:23:43.750
+hugo bowne-anderson: monotonically degreasing
+
+142
+00:23:43.890 --> 00:23:50.840
+hugo bowne-anderson: curve of disenchantment, and we enter AI proof-of-concept purgatory, or what others may call the plateau of productivity.
+
+143
+00:23:50.960 --> 00:23:55.429
+hugo bowne-anderson: Okay? And all I want to do, here, and all we want to do, is to help
+
+144
+00:23:55.540 --> 00:24:09.590
+hugo bowne-anderson: excitement increase over time. That isn't to say the work won't be challenging at points, but we want to make sure excitement keeps going up and up and up, and you build software that really works for you and the people you're building it for.
+
+145
+00:24:10.450 --> 00:24:28.820
+hugo bowne-anderson: So to that end, when talking about this process, in a lot of my consulting and education work, an all-too-common story I see is an organization saying, oh, we've got all these documents, why don't we, it's a wiki, and we've got this Slack, and we've got,
+
+146
+00:24:28.990 --> 00:24:36.060
+hugo bowne-anderson: we've got all these customer support takers, why don't we build a retrieval system on top of it? And then someone says, why don't we add an agent as well? And…
+
+147
+00:24:36.280 --> 00:24:39.579
+hugo bowne-anderson: They do something like that, and build something that looks cool.
+
+148
+00:24:40.300 --> 00:24:48.020
+hugo bowne-anderson: And then, one of two things happens, or one of several things, two very common ones are, they say, okay, we've shipped an MVP. Does it work?
+
+149
+00:24:48.440 --> 00:24:53.050
+hugo bowne-anderson: And then someone says, white, how do I even… test this. Or…
+
+150
+00:24:53.280 --> 00:25:03.940
+hugo bowne-anderson: Sonnet 4.5 drops, and everyone says, we have to switch to the newest model. Will it improve performance, or will it degrade it? Then the same question is asked. How do I even test it?
+
+151
+00:25:04.100 --> 00:25:07.780
+hugo bowne-anderson: And it's very rare for people to have a good answer to this question.
+
+152
+00:25:09.300 --> 00:25:14.399
+hugo bowne-anderson: But there are questions upstream of this we actually need to answer first, right?
+
+153
+00:25:14.520 --> 00:25:21.180
+hugo bowne-anderson: Most teams… Don't answer these often enough, or early enough. What is the goal of this product?
+
+154
+00:25:21.300 --> 00:25:30.159
+hugo bowne-anderson: Who will be the user? In what scenarios will… will they use it? So, for example,
+
+155
+00:25:33.980 --> 00:25:35.869
+hugo bowne-anderson: You could imagine a company
+
+156
+00:25:39.030 --> 00:25:45.470
+hugo bowne-anderson: Decides to build a multi-purpose retrieval system, not specifically for one goal, whereas
+
+157
+00:25:45.820 --> 00:26:10.739
+hugo bowne-anderson: it would have helped very much to focus on, let's say, an onboarding document retrieval system that they don't even serve to external people, they serve internally to people in HR, right? Then you have a specific goal for the product, you know who the user will be, the scenario, and you can measure success. You can find out what the impact is. That isn't necessarily a shiny example, but it's one that demonstrates a huge amount of value for an organization, and you
+
+158
+00:26:10.740 --> 00:26:13.199
+hugo bowne-anderson: can measure, ROI, okay?
+
+159
+00:26:13.940 --> 00:26:21.149
+hugo bowne-anderson: And so I want to give a couple of specific examples of retrieval, augmented generation, and I'm wondering…
+
+160
+00:26:21.270 --> 00:26:28.010
+hugo bowne-anderson: Brad, would you mind asking a poll in Workshop 1 of…
+
+161
+00:26:28.130 --> 00:26:42.399
+hugo bowne-anderson: what's the question I want to ask? Who knows what RAG is? And RAG… this is jargon, or a fancy term, and then, who has built a RAG system? Even if it's just, like, just yourself, or whatever. I'd love to get a sense of that.
+
+162
+00:26:45.240 --> 00:26:51.350
+hugo bowne-anderson: And while Brad's saying that, I'll just say, RAG is something, will…
+
+163
+00:26:52.590 --> 00:27:07.869
+hugo bowne-anderson: We'll cover a lot more later in the course, but essentially it's a fancy term for giving an LLM the context it needs, to give… provide a better answer. So, you may recall, originally ChatGPT had no
+
+164
+00:27:07.920 --> 00:27:16.879
+hugo bowne-anderson: web search, right? So if you ask it a question about today, it may, hallucinate. Well, it still may, but now it has web search, there's…
+
+165
+00:27:17.010 --> 00:27:31.079
+hugo bowne-anderson: a better chance that it will be able to have the context it needs. Now, that isn't classic RAD, but it's an example of how we give an LLM context. So, two other examples are an FAQ bot. So, a user could, ask a question.
+
+166
+00:27:31.080 --> 00:27:37.770
+hugo bowne-anderson: What's your refund policy? The system retrieves the company's policy docs, and the model answers using that text instead of guessing.
+
+167
+00:27:38.790 --> 00:27:47.270
+hugo bowne-anderson: Or a coder system. User asks, how does our data loader work? System retreats relevant files from your repo and passes the code into the LLM prompt.
+
+168
+00:27:47.310 --> 00:28:06.040
+hugo bowne-anderson: So, two examples, and fantastic, great to, great to see, so many people have, we've got 7 people who've responded that they've built RAG systems, we have a bunch of people who are familiar, and a few people who don't know RAG, so we have a variance here, so I do appreciate that maybe as we…
+
+169
+00:28:06.570 --> 00:28:07.690
+hugo bowne-anderson: stop.
+
+170
+00:28:07.890 --> 00:28:18.300
+hugo bowne-anderson: learning here. It may be, slightly, slightly slower as we go through a few things and bring everyone up to speed, but rest assured, we'll be moving very quickly soon.
+
+171
+00:28:19.190 --> 00:28:20.030
+hugo bowne-anderson: So…
+
+172
+00:28:20.280 --> 00:28:37.489
+hugo bowne-anderson: For those who don't know, I just wanted to give a sense of how RAG works on the inside, without going into too many details. A user asks a query of the RAG system, and we have these docs, or context, or whatever, and there's an LLM down here. Now, how do these things communicate? The user asks a query, like.
+
+173
+00:28:38.160 --> 00:28:45.850
+hugo bowne-anderson: In this, what's your refund policy? And the RAG system will retrieve the relevant context, here.
+
+174
+00:28:45.980 --> 00:28:52.670
+hugo bowne-anderson: and then it will send the query and context to the LLM, okay? After this, the LLM,
+
+175
+00:28:52.830 --> 00:29:03.679
+hugo bowne-anderson: sends a response to the system, which… and it may be the same response that sends to a user. You may have guardrails, or there may be all types of post-processing that happens in here, right? This is the general idea.
+
+176
+00:29:03.680 --> 00:29:19.020
+hugo bowne-anderson: And just a bit more context of what we'll go into when we build these systems. The way this works is using things that are called embeddings, and also using retrieval. And the retrieval term may be obvious, but we'll work through embeddings later.
+
+177
+00:29:20.080 --> 00:29:24.320
+hugo bowne-anderson: So, bringing this back, To proof of concept purgatory.
+
+178
+00:29:24.840 --> 00:29:42.459
+hugo bowne-anderson: I… I want to show you how this story usually plays out. It's when someone uses a framework, and frameworks are fantastic, don't get me wrong, but used at the, wrong, moment in the software development lifecycle, they can really,
+
+179
+00:29:42.600 --> 00:29:45.729
+hugo bowne-anderson: create a lot of problems, which we'll see. So…
+
+180
+00:29:46.640 --> 00:29:52.699
+hugo bowne-anderson: This is Llama Index, so we're doing our imports here, and we'll jump into the code when we're in GitHub.
+
+181
+00:29:52.820 --> 00:30:04.570
+hugo bowne-anderson: What we're then doing is we're loading our data, giving it some sort of… putting in some directory reader, then we're loading these documents into an index, and for those in the know.
+
+182
+00:30:04.790 --> 00:30:11.970
+hugo bowne-anderson: who've built this type of stuff, a vector store index. We're setting up the query engine, and then we're asking it, who is… who is Hugo? So.
+
+183
+00:30:11.970 --> 00:30:30.720
+hugo bowne-anderson: What I'll note is that this is amazing. This is incredibly powerful initially, to be able to build something so quickly, but it's exactly this type of thing that can put you in proof-of-concept purgatory, because it abstracts over so many of the details that we need to figure out in order to build something, robust, right?
+
+184
+00:30:30.960 --> 00:30:47.150
+hugo bowne-anderson: So, what I've done is I've put in my LinkedIn profile here, and that's what we have in the repository as well, and we're gonna see what the response is. And, I mean, look at… isn't this beautiful? Hugo is a dedicated, visionary, hardworking, and intelligent… I didn't make this up, I mean, well.
+
+185
+00:30:47.240 --> 00:30:58.209
+hugo bowne-anderson: Not that it's true, that wasn't my intention to, to imply that. This is the sycophancy problem at work as well, right? So, we don't want this type of thing.
+
+186
+00:30:58.210 --> 00:31:08.699
+hugo bowne-anderson: And, just to be clear, I use my LinkedIn profile, not for any solipsistic reasons, but so that I can tell whether the output is correct or not, right? So, it's another thing. Get, as we'll…
+
+187
+00:31:09.080 --> 00:31:16.850
+hugo bowne-anderson: do more and more, get a subject matter expert involved in your system. So, this is okay. I don't have huge problems with that.
+
+188
+00:31:17.520 --> 00:31:33.490
+hugo bowne-anderson: Then what we can do is add a UI in 7 more lines, and this is what we'll do in GitHub, using Gradio, which is, you know, a wonderfully easy-to-spin-up UI tool that's part of the Hugging Face ecosystem. And what it does is.
+
+189
+00:31:33.530 --> 00:31:40.780
+hugo bowne-anderson: it creates an app like this. So that's 12 lines of code or something, right? Where I can drag and drop now my LinkedIn profile there.
+
+190
+00:31:41.100 --> 00:31:42.570
+hugo bowne-anderson: And ask a question?
+
+191
+00:31:44.260 --> 00:31:46.530
+hugo bowne-anderson: What do I ask? Who is Hugo? Greg?
+
+192
+00:31:52.190 --> 00:31:53.829
+hugo bowne-anderson: Moment of truth, okay?
+
+193
+00:31:53.940 --> 00:31:56.640
+hugo bowne-anderson: That's fine. And then I'm gonna ask it, who is Stefan?
+
+194
+00:32:03.890 --> 00:32:12.400
+hugo bowne-anderson: And it said there is no information provided about Stefan in the context. That's pretty cool, actually. I like that. I like that it didn't hallucinate something there, right?
+
+195
+00:32:12.980 --> 00:32:14.919
+hugo bowne-anderson: So that's cool, that seems like a system that…
+
+196
+00:32:15.060 --> 00:32:17.000
+hugo bowne-anderson: That works, at least with two prompts.
+
+197
+00:32:17.150 --> 00:32:26.589
+hugo bowne-anderson: Now, I say, who is John, from the same profile? Hugo Bown Anderson hired the first company's content developer, Yashes Roy, who later… who later led the content team.
+
+198
+00:32:27.400 --> 00:32:29.350
+hugo bowne-anderson: I mean, that's clearly…
+
+199
+00:32:29.700 --> 00:32:44.980
+hugo bowne-anderson: I don't… I mean, that may be in my LinkedIn profile to do with something, and I did hire someone, but he wasn't the company's first content developer, and it definitely doesn't answer the question, who is John? So, that's… I mean, this is also…
+
+200
+00:32:44.980 --> 00:32:56.639
+hugo bowne-anderson: fine if I can then inspect my system and see what went wrong and how to fix it, but with the 5 lines of code I've written, it is absolutely impossible to, okay?
+
+201
+00:32:56.770 --> 00:32:57.590
+hugo bowne-anderson: So.
+
+202
+00:32:57.930 --> 00:33:04.100
+hugo bowne-anderson: The question then is, when you write these five lines of code and get something like this, how do we improve our system?
+
+203
+00:33:05.830 --> 00:33:08.590
+hugo bowne-anderson: What was the actual prompt sent to the LLM there?
+
+204
+00:33:09.380 --> 00:33:10.810
+hugo bowne-anderson: I have no idea!
+
+205
+00:33:11.330 --> 00:33:29.530
+hugo bowne-anderson: In fact, once again, Llama Index and all of these tools, incredible in a lot of ways, but it's actually really tough to see what was sent to the LLM. Presumably, it was a combination of my query, who is John, and something it extracted from the LinkedIn profile. But you actually need to go into
+
+206
+00:33:29.530 --> 00:33:33.950
+hugo bowne-anderson: Llama Index source code in order to… to figure it out.
+
+207
+00:33:34.330 --> 00:33:37.039
+hugo bowne-anderson: How can I give feedback on system performance?
+
+208
+00:33:37.390 --> 00:33:42.679
+hugo bowne-anderson: That's not clear. How can I see the data and traces and conversations in order to iterate?
+
+209
+00:33:43.210 --> 00:33:44.140
+hugo bowne-anderson: Can't yet.
+
+210
+00:33:44.270 --> 00:33:53.150
+hugo bowne-anderson: how can we even think about iterating quickly on this MVP when we have no access to, all the inner workings of it in order to do so? So.
+
+211
+00:33:53.510 --> 00:33:57.520
+hugo bowne-anderson: It's the inability To actually answer these questions well.
+
+212
+00:33:57.850 --> 00:34:03.820
+hugo bowne-anderson: That put us in proof-of-concept purgatory, right? And so the pattern I see is when people build with these tools.
+
+213
+00:34:04.390 --> 00:34:05.840
+hugo bowne-anderson: They'll build something.
+
+214
+00:34:06.420 --> 00:34:16.620
+hugo bowne-anderson: And it'll work for, you know, 6 months, 12 months, something like that. And then they'll necessarily sunset the entire product, or they'll rip out all the frameworks.
+
+215
+00:34:16.750 --> 00:34:18.950
+hugo bowne-anderson: And start building from…
+
+216
+00:34:19.150 --> 00:34:28.349
+hugo bowne-anderson: API calls and vanilla Python, and then start adding frameworks in when it makes sense, okay? And that's the approach we'll be taking in this course.
+
+217
+00:34:28.560 --> 00:34:35.860
+hugo bowne-anderson: This is such… this is such a serious issue that Hamilho's own Hussein, Hussein? Husu, wrote.
+
+218
+00:34:36.100 --> 00:34:41.689
+hugo bowne-anderson: a blog post called… F you, show me the prompt, and…
+
+219
+00:34:42.179 --> 00:34:53.310
+hugo bowne-anderson: I mean, he wrote that word explicitly, but I don't feel this is the great place to do it. I've linked to it, in Discord, but it's essentially,
+
+220
+00:34:55.530 --> 00:35:05.750
+hugo bowne-anderson: an expression of frustration, and also, he did something clever in figuring out how to intercept the call, so you can actually see it. But that's how big a problem this actually was.
+
+221
+00:35:06.250 --> 00:35:14.489
+hugo bowne-anderson: So next, having now understood how we get into AI proof-of-concept purgatory, we're going to work through evaluating system performance
+
+222
+00:35:14.700 --> 00:35:19.510
+hugo bowne-anderson: And… So we really need some way to evaluate our system, right?
+
+223
+00:35:19.680 --> 00:35:27.130
+hugo bowne-anderson: we build an MVP, We deploy to users, We observe behaviour, make improvements.
+
+224
+00:35:27.840 --> 00:35:32.830
+hugo bowne-anderson: And this cycle goes on and on and on, and unlike traditional software development, where
+
+225
+00:35:33.920 --> 00:35:47.080
+hugo bowne-anderson: you know, maybe things don't have to change that much with traditional, a lot of traditional software. I mean, maybe we do a new version at some point, and updates, and that type of stuff, but it isn't just logs that we're looking here. This…
+
+226
+00:35:47.230 --> 00:35:56.300
+hugo bowne-anderson: In AI systems, observing behaviour is the process of evaluation, which a lot of this course will work through.
+
+227
+00:35:56.300 --> 00:36:07.389
+hugo bowne-anderson: And when we talk about making improvements, there are so many levers that you can pull, and as I hinted at with the Python snake diagram, it's a lot of these levers that we'll go through in this course.
+
+228
+00:36:07.390 --> 00:36:13.390
+hugo bowne-anderson: But using evaluation to guide product development, and some of the levers are prompt engineering.
+
+229
+00:36:13.390 --> 00:36:30.450
+hugo bowne-anderson: fine-tuning, RAG, and in RAG, maybe you're changing trunking strategies, embeddings, if you're using agents, you know, tool calls. Some of the biggest lift you can get on an agent is iterating on the tool definition and the prompt you give to the agent, okay?
+
+230
+00:36:31.640 --> 00:36:51.220
+hugo bowne-anderson: very unshiny thing to say in the modern landscape, but in a RAG system, some of the biggest lift you can get on your system is perhaps in your data ingestion and OCR, optical character recognition of PDFs, right? And we'll learn how to measure what matters, essentially. On top of that.
+
+231
+00:36:51.220 --> 00:36:53.260
+hugo bowne-anderson: Realizing when you're…
+
+232
+00:36:55.060 --> 00:37:01.189
+hugo bowne-anderson: when you're measuring whether a RAD system works, remember we decoupled it into… there's the retrieval part.
+
+233
+00:37:01.830 --> 00:37:15.170
+hugo bowne-anderson: And then there's the generative part that actually does the generation. A lot of the time, you want to measure the accuracy or precision and recall of the retrieval part, as opposed to merely the generative part, so we'll figure out what to focus on.
+
+234
+00:37:15.310 --> 00:37:16.150
+hugo bowne-anderson: And…
+
+235
+00:37:16.820 --> 00:37:21.750
+hugo bowne-anderson: I just want to give one example. This is an example that we'll be doing through the homework,
+
+236
+00:37:22.030 --> 00:37:37.780
+hugo bowne-anderson: But you can imagine an application that consumes LinkedIn profiles, finds relevant candidates for a position, and then automates emails to them, okay? Now, I don't suggest anyone actually build this in the wild, because I know, you know, most of us
+
+237
+00:37:37.810 --> 00:37:42.129
+hugo bowne-anderson: Wouldn't want there to be more emails, particularly from
+
+238
+00:37:42.590 --> 00:37:52.280
+hugo bowne-anderson: recruiters on… on LinkedIn. But who knows? But it is… it is actually a very nice, use case to… to go through, because a lot of the things that we want to,
+
+239
+00:37:52.760 --> 00:37:59.429
+hugo bowne-anderson: discuss… emerge from this use case, even from structured outputs to, creating pipelines of LLMs, and
+
+240
+00:37:59.530 --> 00:38:02.619
+hugo bowne-anderson: How do we think about evaluating such a system?
+
+241
+00:38:03.330 --> 00:38:05.689
+hugo bowne-anderson: A lot of people I work with really focus.
+
+242
+00:38:06.380 --> 00:38:13.780
+hugo bowne-anderson: on the micro level, so the last question's like, is the information that it extracts from LinkedIn correct? Is it structured output, right?
+
+243
+00:38:14.770 --> 00:38:22.169
+hugo bowne-anderson: Is it the correct structured output? Does it have all the fields? Are there… are there missing values? How do we deal with those? And don't get me wrong, all of these things are super important,
+
+244
+00:38:22.320 --> 00:38:24.030
+hugo bowne-anderson: But remember, at the end.
+
+245
+00:38:24.700 --> 00:38:40.279
+hugo bowne-anderson: We want to evaluate things at a macro level, and then tie that back where necessary. So, you can also ask, do the emails generated resemble the emails that whoever wrote them sent previously? Super important, and probably important to get that person in the loop, in
+
+246
+00:38:40.680 --> 00:38:42.930
+hugo bowne-anderson: At least looking at prompts, if not writing them.
+
+247
+00:38:43.310 --> 00:38:53.949
+hugo bowne-anderson: But the real question is, do the emails result in hiring good candidates that stick around at the company, right? Which is a significantly lagging indicator, but we want to make sure
+
+248
+00:38:54.450 --> 00:39:03.179
+hugo bowne-anderson: With any products we build, that we are focusing on the metrics that matter, and then tying them back to levers we have in the systems themselves.
+
+249
+00:39:03.320 --> 00:39:11.349
+hugo bowne-anderson: So, that was a bit about evaluation, of course. Evaluation will be a through-line throughout this entire course. But really, when thinking about evaluation.
+
+250
+00:39:11.830 --> 00:39:18.529
+hugo bowne-anderson: leads us to what type of first principles are we talking about when we talk about first principles for AI software development?
+
+251
+00:39:19.470 --> 00:39:32.209
+hugo bowne-anderson: So let's just break it down a bit, right? So we have something happening upstream, user, whatever it may be, and then you get a prompt and context, that's sent to an LLM,
+
+252
+00:39:32.480 --> 00:39:39.100
+hugo bowne-anderson: Then we get the LM output, and that's fed downstream, whether it's an email, or a slide deck, or a chat interface, right?
+
+253
+00:39:40.610 --> 00:39:43.220
+hugo bowne-anderson: So what principles do we already see at play here?
+
+254
+00:39:43.890 --> 00:39:46.699
+hugo bowne-anderson: Firstly, We have API calls.
+
+255
+00:39:46.870 --> 00:40:01.990
+hugo bowne-anderson: Right? We have inputs and outputs. We have system and… we have system prompts and user prompts, and for people who haven't experienced all of these things yet, this is exactly what we'll be, going through in the following weeks. And… and context.
+
+256
+00:40:02.250 --> 00:40:18.260
+hugo bowne-anderson: Structured outputs are important to consider. We have… we have knobs we can turn, whether that's prompt… actually editing prompts, or, doing few-shot learning. Until recently, some APIs still have temperature. Of course, GPT-5, deprecated temperature for its own reasons. It may be…
+
+257
+00:40:18.270 --> 00:40:23.659
+hugo bowne-anderson: Maybe back in a, future… future edition, who knows?
+
+258
+00:40:23.880 --> 00:40:32.040
+hugo bowne-anderson: Llms are non-deterministic. This is a foundational principle of AI-powered software.
+
+259
+00:40:32.090 --> 00:40:49.119
+hugo bowne-anderson: Same inputs, different outputs. That's an issue for what we think of as software, right? And the inconsistency of the products today are one of the several reasons that people find them very, very challenging. People who use GPT-5 to
+
+260
+00:40:49.170 --> 00:40:52.720
+hugo bowne-anderson: generate marketing copy, for example.
+
+261
+00:40:52.790 --> 00:41:12.240
+hugo bowne-anderson: Sometimes it saves them a lot of time. Other days, the responses don't help them at all, right? So, huge issue for software. As I mentioned before, we get a lot of different inputs when we get humans involved. That isn't necessarily new, of course, in machine learning, we did this for a long time, and particularly in conversational AI as well.
+
+262
+00:41:13.380 --> 00:41:24.399
+hugo bowne-anderson: As we've seen, incredibly important principle is logging, monitoring, and tracing. You need to capture your data from day one. Day zero, because we're working in Python, and we zero-index.
+
+263
+00:41:24.660 --> 00:41:25.940
+hugo bowne-anderson: Then evaluation.
+
+264
+00:41:26.450 --> 00:41:27.920
+hugo bowne-anderson: You need to look at your data.
+
+265
+00:41:28.060 --> 00:41:46.909
+hugo bowne-anderson: and your results, and quantify performance. A lot of the time, this boils down to a combination of domain expertise and binary classification, at least at the start. Did this work, or didn't it? And then, how do I improve on it? Which is the next principle, iteration. So you want to develop a…
+
+266
+00:41:47.080 --> 00:42:00.680
+hugo bowne-anderson: A quick flywheel and life cycle of iterating quickly, using levers such as prompt engineering, fine-tuning, although we'll see, you can do so much without fine-tuning, to be honest, and changing business logic.
+
+267
+00:42:00.680 --> 00:42:20.079
+hugo bowne-anderson: So, these are the core principles. Of course, we're going to go into a lot of details, a lot of different frameworks, a lot of ways to build, a lot of different use cases, but these are the principles that we're going to come back to time and time again, that we're dealing with API calls, and how we can iterate on those, that we're using non-deterministic…
+
+268
+00:42:20.150 --> 00:42:28.410
+hugo bowne-anderson: Software, and building non-deterministic software. The importance of capturing and observing your data, evaluation and iteration.
+
+269
+00:42:29.260 --> 00:42:34.720
+hugo bowne-anderson: So that brings us… to the AI software development lifecycle, and…
+
+270
+00:42:35.090 --> 00:42:44.290
+hugo bowne-anderson: Just as a slight precursor, I mentioned this before, and I don't mean to be too reductive. I know there are lots of different things that happen in a traditional software development lifecycle.
+
+271
+00:42:44.340 --> 00:42:58.569
+hugo bowne-anderson: And I really shouldn't have that word straightforward there. Maybe I should have relatively, straightforward. But you have specs. You build, you test, deploy, and then perhaps start working on the next version. You're not bringing in
+
+272
+00:43:00.060 --> 00:43:11.379
+hugo bowne-anderson: what I'll call, for lack of a better term, the entropy of the real world, right? You're not bringing in the chaos of, human interaction. I don't want to stretch this analogy too far, but…
+
+273
+00:43:11.520 --> 00:43:29.139
+hugo bowne-anderson: AI, LLM, and machine learning and data-powered systems, like, are kind of organic in some ways. Like, they bring in a lot of different data, and then change as a result of it. And we need to make sure that those changes aren't for the worse, and that's why
+
+274
+00:43:29.170 --> 00:43:32.170
+hugo bowne-anderson: We need a different life cycle. So we have our specs.
+
+275
+00:43:32.230 --> 00:43:37.730
+hugo bowne-anderson: We build, we deploy, monitor, evaluate, and do this really quickly.
+
+276
+00:43:38.200 --> 00:43:39.560
+hugo bowne-anderson: And when we deploy.
+
+277
+00:43:39.800 --> 00:43:45.110
+hugo bowne-anderson: Perhaps we just deploy it to me and a couple of other people. Perhaps we deploy it to…
+
+278
+00:43:45.560 --> 00:43:51.780
+hugo bowne-anderson: 1% of users, perhaps we just deploy it internally. Very common. Customer service chatbots, for example.
+
+279
+00:43:51.920 --> 00:44:11.199
+hugo bowne-anderson: Some of the best I've seen rolled out deploy them internally to human customer support agents, and then they iterate on them as the internal person uses them to serve information to customers, and once they've reached a certain level of accuracy, then they start rolling them out externally to 1% of customers, 5%, 10%.
+
+280
+00:44:11.300 --> 00:44:12.689
+hugo bowne-anderson: And so on.
+
+281
+00:44:13.180 --> 00:44:19.400
+hugo bowne-anderson: And all of these things, all these details, we'll cover in this course.
+
+282
+00:44:19.810 --> 00:44:25.070
+hugo bowne-anderson: But I really want you to keep your eye on the prize, which is the new software development lifecycle. So once again, when building.
+
+283
+00:44:25.140 --> 00:44:42.729
+hugo bowne-anderson: You've got prompt engineering, fine-tuning, embeddings, business logic. When deploying, you want to think about unit tests and continuous integration and versioning. When monitoring, you want traces and general observability, and when you evaluate, you want to be thinking at a high level about business metrics and individual LLM calls as well.
+
+284
+00:44:43.540 --> 00:44:46.269
+hugo bowne-anderson: So… How do we get out of purgatory?
+
+285
+00:44:46.450 --> 00:44:54.660
+hugo bowne-anderson: When dealing with non-determinism, we log inputs and outputs, we evaluate logs, we iterate on prompts and context, use API knobs to reduce variance.
+
+286
+00:44:54.760 --> 00:45:08.980
+hugo bowne-anderson: Hallucinations, once again, log inputs and outputs in development and production, use domain expertise to evaluate, output in Devon Prod, and build systems and processes to help automate assessment, like unit tests.
+
+287
+00:45:09.440 --> 00:45:17.280
+hugo bowne-anderson: Datasets, product feedback hooks, CICD, whatever it is. For evaluation, all of these approaches are the same. In order to iterate.
+
+288
+00:45:17.420 --> 00:45:30.960
+hugo bowne-anderson: you want to have this SDLC that enables you to quickly build, deploy, monitor, evaluate. And when thinking through business value, you want to make sure you're aligning outputs with business metrics and optimized workflows to achieve a measurable ROI.
+
+289
+00:45:32.000 --> 00:45:32.900
+hugo bowne-anderson: So…
+
+290
+00:45:33.470 --> 00:45:46.979
+hugo bowne-anderson: It's… next up, we're going to go to GitHub, but I'd just love to be able to answer any questions. I know that was, you know, a not insignificant amount, and we're going to code soon.
+
+291
+00:45:47.060 --> 00:45:56.060
+hugo bowne-anderson: But, yeah, I'm wondering, Brad, are there any… any questions in Discord? I'll have a look myself, but I haven't… haven't caught up while speaking.
+
+292
+00:45:56.870 --> 00:46:08.060
+brad: There was, a few just kind of, like, housekeeping things about the onboarding recording, and then one really good question just about context engineering and, RAG, but William answered that pretty well.
+
+293
+00:46:10.090 --> 00:46:10.890
+hugo bowne-anderson: Awesome.
+
+294
+00:46:11.180 --> 00:46:17.389
+hugo bowne-anderson: I'm just going to… Welcome back, William Horton. William,
+
+295
+00:46:17.700 --> 00:46:31.139
+hugo bowne-anderson: This is William's third time here, and he joined the first cohort and was a builder in residence in the second cohort. No, it's your fourth time! You actually came in July to a bunch of sessions as well! So that's, super cool. It's great to see you again, and thank you for…
+
+296
+00:46:33.050 --> 00:46:38.420
+hugo bowne-anderson: RAG as a subset of context engineering. I really like that.
+
+297
+00:46:38.910 --> 00:46:41.650
+hugo bowne-anderson: Well played, sir, and to be continued.
+
+298
+00:46:45.090 --> 00:46:48.750
+hugo bowne-anderson: Tim has a wonderful question about data preparation.
+
+299
+00:46:49.230 --> 00:46:56.789
+hugo bowne-anderson: One of the… one of the most… most important things. And… Let me actually give you…
+
+300
+00:46:59.770 --> 00:47:02.670
+hugo bowne-anderson: A silly… a silly example, but it's telling.
+
+301
+00:47:05.810 --> 00:47:07.459
+hugo bowne-anderson: I'm just pulling up…
+
+302
+00:47:10.890 --> 00:47:12.900
+hugo bowne-anderson: And I'm gonna post this.
+
+303
+00:47:15.950 --> 00:47:23.519
+hugo bowne-anderson: link in Discord. I actually think this will be interesting for a lot of you as well. This is… I don't know if anyone knows ZenML, but Alex…
+
+304
+00:47:23.760 --> 00:47:30.709
+hugo bowne-anderson: Strict Van Lyncherton, builds a database there, called the LLM Ops Database, which…
+
+305
+00:47:31.650 --> 00:47:49.770
+hugo bowne-anderson: It's essentially, a database of all types of deployments, and the information hiring. You can learn a lot, and I did a… this is actually a Q&A from the last cohort, and we released it as a podcast, but the reason I'm showing this to you is this is a blog post that I actually wrote with Gemini from…
+
+306
+00:47:49.860 --> 00:47:56.820
+hugo bowne-anderson: the Q&A transcript, okay? And you'll see it says Hugo Bowne Anderson there, right? Which is my name.
+
+307
+00:47:57.090 --> 00:47:57.960
+hugo bowne-anderson: But…
+
+308
+00:47:58.890 --> 00:48:09.050
+hugo bowne-anderson: When I first did it from the transcript, my name was incorrect in the transcript. It was Hugo Bound Anderson. It was two words, B-O-U-N-D, space Anderson.
+
+309
+00:48:09.450 --> 00:48:27.599
+hugo bowne-anderson: And that propagated all the way through to the blog post. And that may seem like a silly example, but I think it's highly illustrative of, you know, it's garbage in getting garbage outright. So in any system, the more you get your data, looking good and representing
+
+310
+00:48:28.240 --> 00:48:35.339
+hugo bowne-anderson: kind of what you want it to, the better off you'll be. And we'll see that as we go through the course. The other example I mentioned was…
+
+311
+00:48:35.740 --> 00:48:39.740
+hugo bowne-anderson: like, I've seen in rag pipelines, people have tried to switch… switch out
+
+312
+00:48:40.030 --> 00:48:45.029
+hugo bowne-anderson: Their model for the latest model, and… that's all well and good, but…
+
+313
+00:48:46.350 --> 00:49:01.960
+hugo bowne-anderson: I've seen bigger lift, or bigger increases in model accuracy, sorry, in system accuracy, when people change how they're ingesting a PDF, for example, or they're chunking. So all of that comes into, data preparation as well.
+
+314
+00:49:04.940 --> 00:49:08.839
+hugo bowne-anderson: Sorry, I just saw Nicola's wonderful
+
+315
+00:49:08.970 --> 00:49:17.369
+hugo bowne-anderson: Question about any additional workflow approaches to keep in mind for adversarial testing in the context of possible misuse
+
+316
+00:49:17.550 --> 00:49:18.529
+hugo bowne-anderson: Or… m…
+
+317
+00:49:18.680 --> 00:49:33.410
+hugo bowne-anderson: malicious use. Such a good question, and nicola, correct me if I'm wrong, but you… you're working a lot in governance and responsible AI, and you're currently… you're at Australia Post, right? That's so cool. That's… for those who don't know what Australia Post is.
+
+318
+00:49:33.510 --> 00:49:34.870
+hugo bowne-anderson: It's obvious.
+
+319
+00:49:35.130 --> 00:49:40.240
+hugo bowne-anderson: It's our postal service. So, I use it all the time, Nicola.
+
+320
+00:49:40.350 --> 00:49:49.049
+hugo bowne-anderson: I… So… Later in the course, we'll get into different types of guardrails you can use.
+
+321
+00:49:49.260 --> 00:49:55.400
+hugo bowne-anderson: I will say, I think it's in such a nascent stage.
+
+322
+00:49:55.630 --> 00:50:03.659
+hugo bowne-anderson: And almost, sadly at the moment, almost no one does it, or does it well. And a lot of the time.
+
+323
+00:50:04.210 --> 00:50:06.560
+hugo bowne-anderson: They do it as a response to…
+
+324
+00:50:08.300 --> 00:50:10.969
+hugo bowne-anderson: malicious activity. So you'll see, for example.
+
+325
+00:50:10.990 --> 00:50:29.699
+hugo bowne-anderson: Even when Anthropic releases a new version of Claude, I don't know if anyone follows Pliny the Prompter, great name, he's like an adversarial dude, for lack of a better term, but he'll be like, hey, just jailbroke Claude, and Anthropic will be like, okay, we now need to deal… deal with this. So a lot of it seems more reactive.
+
+326
+00:50:29.760 --> 00:50:36.140
+hugo bowne-anderson: But yeah, we'll cover certain types of guardrails you can do later in the course, but happy to chat about that… that more.
+
+327
+00:50:37.140 --> 00:50:43.130
+hugo bowne-anderson: And then… Oh yeah, he's Pliny the Liberator now, isn't he?
+
+328
+00:50:43.450 --> 00:50:47.180
+hugo bowne-anderson: I think…
+
+329
+00:50:51.580 --> 00:51:02.929
+hugo bowne-anderson: Carol Willing, hey, it's so great to have you here, Carol. Carol says one of the things that has been bugging Carol about specs is that in open source, we have
+
+330
+00:51:03.120 --> 00:51:07.240
+hugo bowne-anderson: Often have tight iterative loops to move forward quickly and incrementally.
+
+331
+00:51:08.510 --> 00:51:12.789
+hugo bowne-anderson: This key… helps keep quality high and learning high from each loop.
+
+332
+00:51:14.730 --> 00:51:20.489
+hugo bowne-anderson: That's such a good point, and… when I say initial specs.
+
+333
+00:51:20.610 --> 00:51:37.289
+hugo bowne-anderson: I'm even hoping for, like, a one-page PRD, a product requirement doc, which… which a lot of people, like, refuse to do. Something to align on initially, but you're absolutely right, you don't want to be too long, and you don't want it to be non-existent as well.
+
+334
+00:51:37.410 --> 00:51:41.919
+hugo bowne-anderson: And also, you know, to, I think, a…
+
+335
+00:51:44.180 --> 00:51:57.099
+hugo bowne-anderson: You're too humble to… to say this, but there are so many things from open source that we seem to have forgotten, that we… that we now need to relearn, right? And that's one of the… one of the many things.
+
+336
+00:51:59.820 --> 00:52:10.359
+hugo bowne-anderson: Jonathan, newbie question, awesome, can you give a real-world example of non-determinism? I will, when we… when we jump into the code.
+
+337
+00:52:10.660 --> 00:52:16.939
+hugo bowne-anderson: I will say, If you just, like, started up ChatGBT and said something slightly complex.
+
+338
+00:52:17.490 --> 00:52:20.330
+hugo bowne-anderson: And then did it again? Or your friend did it?
+
+339
+00:52:20.710 --> 00:52:28.979
+hugo bowne-anderson: it'll be a different response. Of course, that would also be complicated by memory now, and these types of things, so we'll see it when we start jumping into actual
+
+340
+00:52:29.160 --> 00:52:37.290
+hugo bowne-anderson: actual code. Super cool! Well… I think…
+
+341
+00:52:39.090 --> 00:52:42.619
+hugo bowne-anderson: all those questions were fantastic, and I think, why don't we take
+
+342
+00:52:43.880 --> 00:52:56.460
+hugo bowne-anderson: 7-minute break and come back on the hour, just so people can stretch and use the restroom if they want, and even snack if it's that time of day. We'll see you all in 7 minutes.
+
+343
+00:53:21.460 --> 00:53:25.760
+hugo bowne-anderson: Oh, I'm so sorry, is there anyone who hasn't been added to GitHub yet?
+
+344
+00:53:27.340 --> 00:53:33.889
+hugo bowne-anderson: And if so, are you there, Brad, by any chance?
+
+345
+00:53:34.120 --> 00:53:34.910
+brad: Yep.
+
+346
+00:53:35.420 --> 00:53:46.630
+hugo bowne-anderson: Yeah, oh, actually, yeah, if you could just put your… Github in… Discord, fantastic.
+
+347
+00:53:47.790 --> 00:53:49.309
+hugo bowne-anderson: And I'll add you all now.
+
+348
+00:53:51.710 --> 00:53:52.830
+brad: Which channel?
+
+349
+00:53:53.620 --> 00:53:58.840
+hugo bowne-anderson: Oh, people are putting it in… in Workshop 1, so I've got it, actually. Thanks, mate.
+
+350
+00:54:13.780 --> 00:54:20.250
+hugo bowne-anderson: In our yacht. Could you remind me how to pronounce your name, I'm sorry? In our yacht?
+
+351
+00:54:23.340 --> 00:54:24.350
+oxfor: deny it.
+
+352
+00:54:24.710 --> 00:54:25.510
+hugo bowne-anderson: in on it.
+
+353
+00:54:27.530 --> 00:54:32.880
+hugo bowne-anderson: I mean… You're asking a question that, if you solve, I… I wouldn't tell anyone.
+
+354
+00:54:33.600 --> 00:54:34.070
+oxfor: Okay.
+
+355
+00:54:34.070 --> 00:54:39.190
+hugo bowne-anderson: I, to give a slightly more serious answer.
+
+356
+00:54:46.610 --> 00:54:52.229
+hugo bowne-anderson: You wanna… you wanna do as much as possible to ground your answers in…
+
+357
+00:54:53.000 --> 00:55:07.720
+hugo bowne-anderson: in reality. So, using, RAG and analogues of that, and context engineering, which we'll get to, are important ways to do that, but you also want, guardrails in place as well, to test whether the… so.
+
+358
+00:55:07.880 --> 00:55:17.459
+hugo bowne-anderson: Doing it on the context side is on the input end to the LLM. On the output end, you want to… you want to make… make sure, to… to add things, add things there.
+
+359
+00:55:18.240 --> 00:55:25.960
+hugo bowne-anderson: Having said that, it's very tough to get guarantees all the time, so if something's incredibly high risk.
+
+360
+00:55:26.750 --> 00:55:40.729
+hugo bowne-anderson: you know, having… having a human check it is, you know, or alerting the user that responses may be inaccurate is incredibly important as well. So these are… these are product… product decisions. I also think…
+
+361
+00:55:41.410 --> 00:55:46.099
+hugo bowne-anderson: Something we've seen is, in terms of extracting, like, specific information.
+
+362
+00:55:46.280 --> 00:55:48.910
+hugo bowne-anderson: You don't always need to do…
+
+363
+00:55:49.070 --> 00:56:05.589
+hugo bowne-anderson: LLMs, you can use, techniques from natural language processing in string matching, fuzzy matching, and we'll get to all these things, but… and, regular expressions, in order to, make sure you're actually getting out things from your… your trusted sources as well.
+
+364
+00:56:05.710 --> 00:56:19.230
+hugo bowne-anderson: I see Nathan on the call, as well, who's back for the fourth time and was a builder in residence. I do wonder if you have any… what thoughts you have on, you know, in really high-risk domains, serving results to…
+
+365
+00:56:19.620 --> 00:56:30.719
+hugo bowne-anderson: end users. So, Nathan, works… builds AI products at Carvana, where you need to serve somewhat reliable answers to people, right?
+
+366
+00:56:32.530 --> 00:56:37.010
+Nathan Danielsen: Yeah, hey, everybody. Yeah, so what I do is,
+
+367
+00:56:37.660 --> 00:56:54.399
+Nathan Danielsen: write, sales content at scale for selling new and used vehicles online. So, buying a car is probably one of the… for most people these days, one of the most… largest expenses they have in their lifetime. So, I… I have, like.
+
+368
+00:56:54.490 --> 00:56:57.780
+Nathan Danielsen: kind of evolved out, like, an AI-generated pipeline, and…
+
+369
+00:56:58.550 --> 00:57:11.859
+Nathan Danielsen: dozens, hundreds of, like, evals, including judges, regex, and all kinds of, like, small language models for, kind of, figuring out, like, accurate pieces of it. It's been a lot of work.
+
+370
+00:57:12.060 --> 00:57:22.990
+Nathan Danielsen: But yeah, tons of guardrails, and then tons of times where we're… we just get a bad response and we regenerate it. And to get to that, you know, I do data review, reviewing, like.
+
+371
+00:57:23.110 --> 00:57:41.170
+Nathan Danielsen: thousands of, like, instances of generation and, like, tons and tons of, like, labeling me and, like, you know, many other people. So it's pretty, like, high domain… you know, high risk, but it's not… nothing compared to, like, if you're working, like, the health domain or, some of the more, like.
+
+372
+00:57:41.500 --> 00:57:52.059
+Nathan Danielsen: Selling cars online is regulated, but not as much, and the negative outcomes are not as worse as, like, health… the health space or the financial or insurance space, so…
+
+373
+00:57:52.060 --> 00:58:00.940
+Nathan Danielsen: I know there might be a person or two on this call, or someone that works in that space, so you just have to kind of figure out what your business and risk tolerances are, and
+
+374
+00:58:00.940 --> 00:58:15.090
+Nathan Danielsen: Figure out the most appropriate technologies, and I will say that LLM judges are very powerful, but they are also non-deterministic as well. So if you can find a way to do it with regex, or even really highly tuned small models like BERT Family, try that out.
+
+375
+00:58:15.550 --> 00:58:18.020
+Nathan Danielsen: That's it. Thanks, Hugo, for giving me the mic real quick.
+
+376
+00:58:18.020 --> 00:58:23.769
+hugo bowne-anderson: Absolutely, great answer, and I didn't mean to put you on the spot, but I feel like you…
+
+377
+00:58:24.110 --> 00:58:26.220
+hugo bowne-anderson: You have such a wonderful answer. And so.
+
+378
+00:58:26.640 --> 00:58:31.090
+hugo bowne-anderson: Yeah, and we'll continue conversations around this, but in the end, you can…
+
+379
+00:58:31.630 --> 00:58:34.249
+hugo bowne-anderson: when using LLMs, you can never
+
+380
+00:58:35.680 --> 00:58:39.619
+hugo bowne-anderson: As of yet, be certain what will be generated.
+
+381
+00:58:40.780 --> 00:58:48.780
+hugo bowne-anderson: You can put a huge number of guardrails in, right? And if you detect certain things in, you can stop the answer going to…
+
+382
+00:58:48.940 --> 00:59:00.969
+hugo bowne-anderson: I don't know if anyone uses, Meta AI in WhatsApp or any of the meta tools, but its guardrails are so strong, you can say something innocuous, and it will say, oops, I can't answer that.
+
+383
+00:59:01.170 --> 00:59:04.530
+hugo bowne-anderson: Right? Because its guardrails are so… So strong.
+
+384
+00:59:10.450 --> 00:59:11.370
+hugo bowne-anderson: Alright, we'll get started.
+
+385
+00:59:11.370 --> 00:59:11.710
+oxfor: the…
+
+386
+00:59:11.870 --> 00:59:12.800
+hugo bowne-anderson: One's back.
+
+387
+00:59:12.800 --> 00:59:13.350
+oxfor: Sorry.
+
+388
+00:59:13.710 --> 00:59:14.170
+hugo bowne-anderson: All good.
+
+389
+00:59:14.170 --> 00:59:16.889
+oxfor: Would putting the… would putting the references in help?
+
+390
+00:59:19.520 --> 00:59:21.379
+hugo bowne-anderson: Yeah, as long as it doesn't make them up.
+
+391
+00:59:23.190 --> 00:59:27.820
+hugo bowne-anderson: Yeah, and we actually saw that in Australia recently. tax…
+
+392
+00:59:28.270 --> 00:59:33.129
+hugo bowne-anderson: Taxpayer-funded, report to the government, from Deloitte.
+
+393
+00:59:33.630 --> 00:59:42.569
+hugo bowne-anderson: Had a bunch of… Made up references in it, and they hadn't… Just hadn't checked it… enough.
+
+394
+00:59:43.050 --> 01:00:02.320
+hugo bowne-anderson: And I don't know if people have had experiences with ChatGPT, where it'll say, oh, yeah, here's the website I got it from, and you'll click on it, it'll be a 404 error, and then you're like, that didn't work, and it's like, oh yeah, I'm so sorry, you're absolutely right, and what a great response, like, your response was amazing, I'm so sorry, here's the actual link, and you're like, that link doesn't work either.
+
+395
+01:00:02.860 --> 01:00:08.509
+hugo bowne-anderson: And then it says, okay, here's the final link that absolutely works. And it also, also doesn't work.
+
+396
+01:00:08.790 --> 01:00:14.129
+hugo bowne-anderson: So we do need to think about, you know, our appetite for risk in all these, all these situations.
+
+397
+01:00:17.630 --> 01:00:18.779
+hugo bowne-anderson: Cool, so…
+
+398
+01:00:19.390 --> 01:00:29.409
+hugo bowne-anderson: During the break, we had a bit of an interesting conversation, some of which… all of which we'll cover again, and for those who missed out, you can check it out in the recording.
+
+399
+01:00:35.060 --> 01:00:41.189
+hugo bowne-anderson: I was just looking at… I've got to stop looking at the Discord when I'm about to present, because it's… it's… y'all are way too interesting.
+
+400
+01:00:41.300 --> 01:00:45.210
+hugo bowne-anderson: Okay, so, it's time to go… to GitHub.
+
+401
+01:00:49.920 --> 01:00:51.779
+hugo bowne-anderson: And I will share my screen.
+
+402
+01:00:51.890 --> 01:00:56.550
+hugo bowne-anderson: And the link to GitHub is in my first… I'm actually gonna pin this comment.
+
+403
+01:00:57.330 --> 01:00:58.699
+hugo bowne-anderson: In Workshop 1.
+
+404
+01:00:59.720 --> 01:01:03.439
+hugo bowne-anderson: Discord, but if someone wants to paste it again, do feel free.
+
+405
+01:01:07.410 --> 01:01:11.010
+hugo bowne-anderson: And… Can people see GitHub?
+
+406
+01:01:15.120 --> 01:01:16.550
+hugo bowne-anderson: Here we are, people.
+
+407
+01:01:17.290 --> 01:01:18.930
+hugo bowne-anderson: Where… where code…
+
+408
+01:01:19.100 --> 01:01:30.750
+hugo bowne-anderson: happens. That should be their motto. So, what you'll see in, the GitHub repository, firstly, we have a README, right? Which has…
+
+409
+01:01:30.860 --> 01:01:40.270
+hugo bowne-anderson: as much information, without being overwhelming, of how to set up and all of these things, and I've actually got a demo here, a video that
+
+410
+01:01:40.650 --> 01:01:43.409
+hugo bowne-anderson: I'm gonna go through the steps now, but I encourage you all to watch.
+
+411
+01:01:43.840 --> 01:01:54.169
+hugo bowne-anderson: This is great, 37 people have watched it already, which is su- that's… that is so cool. It means most of you are already here, and…
+
+412
+01:01:55.410 --> 01:01:56.880
+hugo bowne-anderson: What else do I want to say?
+
+413
+01:01:57.290 --> 01:02:10.190
+hugo bowne-anderson: Well, I think many of you have watched it, so you'll know that we're using Codespaces, and I'll explain what that is for those who don't know in a second, but before that, I'm just going to create a Codespace on the main branch. And if people aren't too experienced with GitHub.
+
+414
+01:02:10.520 --> 01:02:30.129
+hugo bowne-anderson: just ping us in the help channel, or whatever, and we'll answer any questions. Just so you know, like, I've been using GitHub for a decade, and Gitflow for a decade, and it's still one of the most confusing aspects of my life, right? And the modern world is a deeply complex and confu- I'm dealing with tax in two countries, actually, so…
+
+415
+01:02:30.340 --> 01:02:32.260
+hugo bowne-anderson: And GitHub's way worse than that.
+
+416
+01:02:32.450 --> 01:02:50.619
+hugo bowne-anderson: So, what we can see here, if people have used VS Code before, if you haven't, totally chill, but what we see is something that looks like VS Code, right? So, essentially, we have our local file system here, we have, we'll have our scripts there, and notebooks, and that type of stuff.
+
+417
+01:02:50.690 --> 01:03:01.540
+hugo bowne-anderson: We have our terminal down here, and we have now a new agent on, the right, and it defaults to, GPT-50 Mini.
+
+418
+01:03:01.800 --> 01:03:14.160
+hugo bowne-anderson: And… so I see your hand up, Nima. If you could ask the question in Discord, and then Brad and the builders in residence will decide whether they'll answer it, or I'll answer it live. Just, we don't want to disrupt the flow too much, unless it's absolutely necessary.
+
+419
+01:03:14.850 --> 01:03:18.120
+hugo bowne-anderson: So…
+
+420
+01:03:19.280 --> 01:03:37.039
+hugo bowne-anderson: this has GBT50 Mini by default. Now, if you're super comfortable with VS Code, and get up and running in the code space, and all of those things, do check it out. I wouldn't add it into the mix yet if you're still getting up and running, and for a bit more context.
+
+421
+01:03:38.160 --> 01:03:45.899
+hugo bowne-anderson: Like, I asked it some questions to help me with a few things the other day, but because what I was asking was kind of on the bleeding edge of the type of things we're building here.
+
+422
+01:03:46.400 --> 01:03:56.789
+hugo bowne-anderson: it wasn't great at knowing the answers, so it can be somewhat unhelpful as well, just to set expectations there. And look, what you just saw down here was the Codespace,
+
+423
+01:03:57.500 --> 01:04:00.550
+hugo bowne-anderson: Setting up the environment, and that's the next thing.
+
+424
+01:04:00.700 --> 01:04:04.640
+hugo bowne-anderson: Feel free, if you, enjoy
+
+425
+01:04:05.220 --> 01:04:10.090
+hugo bowne-anderson: cloning, Git repos locally, feel free to do that.
+
+426
+01:04:10.560 --> 01:04:21.869
+hugo bowne-anderson: And, use it locally. The reason we're using a Codespace is, what it does is, it creates, a container, an environment where it has all the packages that
+
+427
+01:04:22.170 --> 01:04:31.589
+hugo bowne-anderson: we want to use in this course already installed. And you can see then, the starter kit anyway, in this requirements file, where we have all the Llama Index stuff we've gone through.
+
+428
+01:04:31.590 --> 01:04:50.580
+hugo bowne-anderson: OpenAI Anthropic, Gradio, so on, modal for deployment. And what that means is that we don't get into… we're already… we're getting into proof-of-concept purgatory, we don't want to get into dependency hell as well, straight away, right? So, let's start building, and then, if you want to work locally, you can do that.
+
+429
+01:04:50.640 --> 01:04:53.040
+hugo bowne-anderson: The other thing to note,
+
+430
+01:04:53.170 --> 01:04:55.180
+hugo bowne-anderson: is, if I do git status here.
+
+431
+01:04:56.450 --> 01:05:04.220
+hugo bowne-anderson: You see, I'm on the main branch, and you will probably be on the main branch yourself. You do not have push access to main,
+
+432
+01:05:05.090 --> 01:05:09.690
+hugo bowne-anderson: I'm the only one who does, I think, and I hope.
+
+433
+01:05:09.980 --> 01:05:19.449
+hugo bowne-anderson: And what this does is, it spins up kind of an ephemeral space, but if you close it, you can then, spin up the same
+
+434
+01:05:20.180 --> 01:05:23.119
+hugo bowne-anderson: Codespace again, and I wonder whether…
+
+435
+01:05:23.500 --> 01:05:27.510
+brad: Hey, Hugo, sorry to interrupt. Someone just asked if you could zoom in a little bit.
+
+436
+01:05:27.510 --> 01:05:29.139
+hugo bowne-anderson: Oh, absolutely, yeah.
+
+437
+01:05:30.830 --> 01:05:32.899
+hugo bowne-anderson: So, what we'll see…
+
+438
+01:05:33.830 --> 01:05:44.830
+hugo bowne-anderson: There's a Codespace already open called Reimagined Dollop. They give them cute, cute names, and that's the one we're working in now, okay? Now, if you want to…
+
+439
+01:05:45.240 --> 01:05:53.339
+hugo bowne-anderson: iterate on code in the Codespace. These are intended as instructional, but if you want to write code in the code space, and
+
+440
+01:05:53.560 --> 01:05:56.479
+hugo bowne-anderson: save it, and commit it to GitHub yourself?
+
+441
+01:05:56.630 --> 01:06:16.069
+hugo bowne-anderson: Fork the repository, okay? Don't push to the repository. Unless if you notice a typo or something like that, and just want to fix something, feel free to open a pull request. But remember, pull requests like typos are welcome. Full code bases, remember, a pull request is like giving someone a puppy dog, it's very nice and generous, but then someone has to feed it and raise it.
+
+442
+01:06:16.080 --> 01:06:24.519
+hugo bowne-anderson: And I'm sure Carol Willing can attest to that. That might not be her analogy of choice.
+
+443
+01:06:25.400 --> 01:06:27.290
+hugo bowne-anderson: So, having said all that.
+
+444
+01:06:28.950 --> 01:06:36.340
+hugo bowne-anderson: We've got an environment now set up. You can see it actually says the environment that we're in.
+
+445
+01:06:36.540 --> 01:06:41.490
+hugo bowne-anderson: AI, SDLC, November 2025. If that doesn't happen.
+
+446
+01:06:41.650 --> 01:06:45.479
+hugo bowne-anderson: What you want to do is source in by executing
+
+447
+01:06:48.340 --> 01:06:52.349
+hugo bowne-anderson: this here. Now, I've tried to paste it, I need to allow
+
+448
+01:06:52.740 --> 01:06:55.080
+hugo bowne-anderson: it to paste. So that's what I've done there.
+
+449
+01:06:55.920 --> 01:07:02.220
+hugo bowne-anderson: Okay, so that's what you'll do. Now, in our local file system, we'll see we've got workshops.
+
+450
+01:07:02.340 --> 01:07:07.269
+hugo bowne-anderson: We've got Workshop 1, And so on. So what I'm going to do…
+
+451
+01:07:07.450 --> 01:07:12.140
+hugo bowne-anderson: I'm gonna follow these instructions. Literally just follow these…
+
+452
+01:07:12.760 --> 01:07:20.050
+hugo bowne-anderson: steps along with me. But if you get behind, just keep following the step after the one you've just done.
+
+453
+01:07:20.410 --> 01:07:25.100
+hugo bowne-anderson: So, I'm going to CD into Workshop One Apps, And then…
+
+454
+01:07:25.950 --> 01:07:28.179
+hugo bowne-anderson: What we want to do is, we have this…
+
+455
+01:07:28.900 --> 01:07:33.430
+hugo bowne-anderson: Environment file, where we're gonna put our API keys, okay?
+
+456
+01:07:33.740 --> 01:07:37.979
+hugo bowne-anderson: Now, we have this example, and what I want you to do is copy.
+
+457
+01:07:38.230 --> 01:07:39.530
+hugo bowne-anderson: This example.
+
+458
+01:07:40.650 --> 01:07:50.319
+hugo bowne-anderson: using this command, cp.m.example, and you'll see, for those who don't know, I'm typing .m.e, I can press tab, and it will complete
+
+459
+01:07:50.600 --> 01:07:55.339
+hugo bowne-anderson: That, which is a lifesaver in a lot of ways.
+
+460
+01:07:56.520 --> 01:07:59.989
+hugo bowne-anderson: And what you'll see is I have this .env now, right?
+
+461
+01:08:00.260 --> 01:08:03.840
+hugo bowne-anderson: So, what we're gonna use in this workshop
+
+462
+01:08:05.430 --> 01:08:09.299
+hugo bowne-anderson: is Gemini. Now, why are we doing that?
+
+463
+01:08:10.670 --> 01:08:21.269
+hugo bowne-anderson: Gemini has a free tier. So, if you go to AI Studio and log in, you'll need to log in with a Google account of some sort.
+
+464
+01:08:22.680 --> 01:08:26.959
+hugo bowne-anderson: And… If you… if it takes you directly to AI Studio.
+
+465
+01:08:27.910 --> 01:08:32.589
+hugo bowne-anderson: Go to the bottom left, I'll zoom in a bit, and click Get API Key.
+
+466
+01:08:33.220 --> 01:08:40.690
+hugo bowne-anderson: Create API key, Select, I'm gonna create a new project called Workshop 1.
+
+467
+01:08:41.740 --> 01:08:42.680
+hugo bowne-anderson: Come on.
+
+468
+01:08:44.779 --> 01:08:46.530
+hugo bowne-anderson: Suppose it makes sense. Workshop 1?
+
+469
+01:08:49.120 --> 01:08:54.300
+hugo bowne-anderson: And name my key, Live Demo… Egg.
+
+470
+01:08:56.450 --> 01:08:57.780
+hugo bowne-anderson: Because you never know.
+
+471
+01:08:57.910 --> 01:09:01.890
+hugo bowne-anderson: Whether the demo gods are gonna be kind or spiteful.
+
+472
+01:09:03.410 --> 01:09:08.489
+hugo bowne-anderson: And once I have this, I can get my… I'm just gonna copy my API key there.
+
+473
+01:09:08.760 --> 01:09:11.330
+hugo bowne-anderson: Now, I'm gonna paste it here.
+
+474
+01:09:11.850 --> 01:09:13.380
+hugo bowne-anderson: In front of all of you.
+
+475
+01:09:13.979 --> 01:09:17.830
+hugo bowne-anderson: Whoa, where… okay. So I'm back in the code space, I'm gonna zoom in a bit there.
+
+476
+01:09:18.340 --> 01:09:26.350
+hugo bowne-anderson: I'm gonna paste it here, in front of all of you, and then I'm gonna delete it afterwards. But I'm on the free tier anyway, so… I don't like…
+
+477
+01:09:26.729 --> 01:09:36.009
+hugo bowne-anderson: I don't even think I got much skin in the game. Unless you send something absurd, and it's attached to my Gmail account. That's actually, you know, a nice hack. So…
+
+478
+01:09:36.550 --> 01:09:37.720
+hugo bowne-anderson: I saved it.
+
+479
+01:09:37.850 --> 01:09:39.530
+hugo bowne-anderson: Pasted it there, saved it.
+
+480
+01:09:39.890 --> 01:09:44.769
+hugo bowne-anderson: And then… I'm going to…
+
+481
+01:09:46.520 --> 01:09:57.770
+hugo bowne-anderson: source.env, so that's… what that does is that looks at the file and adds anything there to my path that I… that I need, right? So what that will do is add the key that I just added.
+
+482
+01:09:58.390 --> 01:10:00.409
+hugo bowne-anderson: So, what else do I want to say?
+
+483
+01:10:01.500 --> 01:10:04.750
+hugo bowne-anderson: In the EMV, you could have also added OpenAI,
+
+484
+01:10:04.880 --> 01:10:07.760
+hugo bowne-anderson: And you could also have added…
+
+485
+01:10:08.540 --> 01:10:32.439
+hugo bowne-anderson: Anthropic keys. Now, I encourage you all to do so, they're not free. If you'd like to, just put $5 down, and I actually, if you're serious about building these types of systems, I would encourage you all to try the different providers and see what works for what you're building, for some definition of what works, which is what this course is entirely about. But Brad, maybe you could ask a question about who's used the
+
+486
+01:10:32.440 --> 01:10:36.789
+hugo bowne-anderson: A quick poll in, Discord around who's used which APIs.
+
+487
+01:10:55.300 --> 01:10:59.590
+hugo bowne-anderson: And while Brad does that, I'm actually going to…
+
+488
+01:11:04.360 --> 01:11:10.839
+hugo bowne-anderson: zoom in one bit more, and just test it, and I'm going to test it by running Python
+
+489
+01:11:11.250 --> 01:11:12.810
+hugo bowne-anderson: 3 app?
+
+490
+01:11:12.970 --> 01:11:22.099
+hugo bowne-anderson: log… PY. So… Python, and we'll soon see what this is actually doing.
+
+491
+01:11:22.530 --> 01:11:23.450
+hugo bowne-anderson: Okay?
+
+492
+01:11:27.140 --> 01:11:28.579
+hugo bowne-anderson: So this is testing it.
+
+493
+01:11:35.870 --> 01:11:41.629
+hugo bowne-anderson: Okay, running on local, and it says my application is running. I'm going to click open on browser.
+
+494
+01:11:41.780 --> 01:11:44.970
+hugo bowne-anderson: What you can also do is just open this link.
+
+495
+01:11:45.390 --> 01:11:48.159
+hugo bowne-anderson: This will share something just for me.
+
+496
+01:11:48.300 --> 01:11:56.409
+hugo bowne-anderson: And what we see now is the Gradio front end. It's in dark mode, but it's what I showed you in the slides, right?
+
+497
+01:11:56.530 --> 01:12:01.250
+hugo bowne-anderson: So now, what I can do is… I can drag and drop.
+
+498
+01:12:01.630 --> 01:12:07.480
+hugo bowne-anderson: my LinkedIn profile there, and now I'm gonna ask the PDF for question.
+
+499
+01:12:08.250 --> 01:12:12.529
+hugo bowne-anderson: And I'm gonna… I use something called Super Whisper to dick… to speak, because…
+
+500
+01:12:12.860 --> 01:12:19.099
+hugo bowne-anderson: typing's kind of annoying with this type of thing, but, tell me everything about the humanoid in this PDF.
+
+501
+01:12:22.980 --> 01:12:24.460
+hugo bowne-anderson: You can see it's processing.
+
+502
+01:12:27.820 --> 01:12:45.769
+hugo bowne-anderson: The provided information does not detail… contain any details about the human… a humanoid. It describes Hugo Bowne Anderson, an independent data and AI scientist, writer, blah blah blah blah blah. Okay, it took the term humanoid very, very literally. I, but what we've just seen is that my application…
+
+503
+01:12:45.920 --> 01:12:50.579
+hugo bowne-anderson: work, so my key setup, worked quite well. I'm just gonna run this again.
+
+504
+01:12:51.140 --> 01:12:55.160
+hugo bowne-anderson: And see whether it gives… the same response.
+
+505
+01:12:57.670 --> 01:12:58.750
+hugo bowne-anderson: Amazing.
+
+506
+01:12:58.880 --> 01:12:59.970
+hugo bowne-anderson: It does!
+
+507
+01:13:01.200 --> 01:13:08.250
+hugo bowne-anderson: Fascinating. So we're not seeing nondeterminism at play here, okay, I'm actually…
+
+508
+01:13:08.760 --> 01:13:10.580
+hugo bowne-anderson: I'm gonna ask it another question.
+
+509
+01:13:11.520 --> 01:13:14.760
+hugo bowne-anderson: what is this? And perhaps because it was quite a specific question.
+
+510
+01:13:19.690 --> 01:13:25.060
+hugo bowne-anderson: This document is a professional resume or CV. Great. Now, I'm gonna ask it again.
+
+511
+01:13:30.580 --> 01:13:35.550
+hugo bowne-anderson: this… we can see it's a lot shorter this time, right? So I've just given it the same query.
+
+512
+01:13:36.160 --> 01:13:38.969
+hugo bowne-anderson: And it's given me the same thing back.
+
+513
+01:13:39.370 --> 01:13:51.469
+hugo bowne-anderson: a different thing back, so we've seen non-determinism at play there. Now, I'm gonna close this, and that was really just to give a quick demo that the setup in the Codespace went successfully, okay?
+
+514
+01:13:51.820 --> 01:13:56.389
+hugo bowne-anderson: So… Now… Each workshop.
+
+515
+01:13:56.770 --> 01:14:01.279
+hugo bowne-anderson: has a README in it, and to be clear, all the notebooks for Workshop 1 and 2
+
+516
+01:14:01.510 --> 01:14:11.719
+hugo bowne-anderson: in the repository, and the rest, we're updating, at the moment, putting the finishing touches on them, but they'll be there, well before each workshop.
+
+517
+01:14:13.190 --> 01:14:18.800
+hugo bowne-anderson: Let's look at… the README.
+
+518
+01:14:20.650 --> 01:14:27.030
+hugo bowne-anderson: And it's wonderful to see that so many people have played around with so many… worked with so many APIs.
+
+519
+01:14:28.960 --> 01:14:30.290
+hugo bowne-anderson: Okay, I'll allow that.
+
+520
+01:14:31.560 --> 01:14:39.149
+hugo bowne-anderson: I wonder, will this give it to me in preview mode? Yes. So that button gives it to me in preview mode. So, just to tell you what we'll be doing,
+
+521
+01:14:40.670 --> 01:14:51.539
+hugo bowne-anderson: This workshop builds a PDF text query application through four progressive, iterations. We'll have a command line query engine, then add a web interface, logging observability, and then production deployment.
+
+522
+01:14:52.460 --> 01:14:57.830
+hugo bowne-anderson: So, you'll need an API key, we've already got the Google one, the Gemini one, and a bit about the…
+
+523
+01:14:57.990 --> 01:15:00.519
+hugo bowne-anderson: directory structure here.
+
+524
+01:15:05.430 --> 01:15:25.040
+hugo bowne-anderson: Okay, that's not rendered, super well, but you get a sense there, in the README. So… and then it talks you through what we're doing in the workshop, but I'm going to take you through a notebook now. That's really a README, just to get, quickly up and running. I'm gonna, take you through the notebook.
+
+525
+01:15:25.310 --> 01:15:33.030
+hugo bowne-anderson: And we'll start executing and looking at the rest of the code. So, you'll see a notebook called One Gen AI STLC Intro.
+
+526
+01:15:35.790 --> 01:15:53.769
+hugo bowne-anderson: So, welcome to the first notebook, everyone. I want to set the scene, and we've already set the scene, with, proof of concept purgatory, and this is what we'll be getting into today by adding bits and pieces that demonstrate how we can add observability and logging, and these types of things.
+
+527
+01:15:54.310 --> 01:16:09.570
+hugo bowne-anderson: What we're going to do is, we're going to build the first iteration of an app that queries LinkedIn profiles from texts. We're going to use Llama Index, which, once again, I said is a great tool, but we're going to get something working quickly, and see how we got into proof-of-concept purgatory, and…
+
+528
+01:16:09.650 --> 01:16:28.979
+hugo bowne-anderson: it handles all the embeddings, indexing, retrieval behind the scenes, right? So we can focus on building the app. But, as I've written here, the catch is, while Llama Index makes building fast, it abstracts over everything that's happening. So, what we're gonna build is a working LM-powered, query app.
+
+529
+01:16:29.050 --> 01:16:46.730
+hugo bowne-anderson: an interactive Gradio front-end for uploading PDFs, logging and observability with SQLite and, Simon Willison's tool, Dataset, and time permitting, we'll deploy to Modal. If we don't get to that, I will record a short video of doing it afterwards, or we can do it next time.
+
+530
+01:16:47.000 --> 01:16:58.010
+hugo bowne-anderson: So, just by the end, you're gonna have all the moving parts of an AI app, the front-end, back-end logging visualization, but you'll also experience the pain of working with abstractions you can't inspect. And part of the work
+
+531
+01:16:58.010 --> 01:17:07.640
+hugo bowne-anderson: will do, next time, and is set for homework if you're interested in doing it, is removing Llama Index to, build the app yourself so you can actually inspect it.
+
+532
+01:17:07.640 --> 01:17:16.099
+hugo bowne-anderson: Okay? So… Firstly, set up API keys. We've already done that. We've already gone into AI Studio.
+
+533
+01:17:16.330 --> 01:17:21.439
+hugo bowne-anderson: So, you, of course, could have done it with OpenAI or Anthropic.
+
+534
+01:17:22.340 --> 01:17:26.039
+hugo bowne-anderson: Now… We're going to run the first app, right?
+
+535
+01:17:26.140 --> 01:17:30.670
+hugo bowne-anderson: What you'll do is you're gonna start with 1, AI app.
+
+536
+01:17:30.920 --> 01:17:37.640
+hugo bowne-anderson: querygemini.py. And so… Let's actually open that app and look at it.
+
+537
+01:17:40.300 --> 01:17:45.260
+hugo bowne-anderson: So… What we see here… is…
+
+538
+01:17:46.660 --> 01:18:00.900
+hugo bowne-anderson: you know, 20-odd lines of code without imports, you know. I mean, it's 8 lines of code or something like that, and it's a bit more than the OpenAI version, and we can discuss why that's the case. But essentially, what we're doing is…
+
+539
+01:18:01.520 --> 01:18:13.879
+hugo bowne-anderson: We're doing our imports, then we're setting up the embedding model, which helps retrieval, and when we get to RAG, we're gonna really dive into how that works. Then we load the documents, and build,
+
+540
+01:18:14.000 --> 01:18:23.540
+hugo bowne-anderson: the index for retrieval, then we initialize the LLM, and then we set up the query engine and get out the response, right? And let's just have a look at
+
+541
+01:18:23.870 --> 01:18:25.130
+hugo bowne-anderson: at the data.
+
+542
+01:18:25.340 --> 01:18:31.630
+hugo bowne-anderson: that I have here, where am I going? It's a directory called… Data?
+
+543
+01:18:32.900 --> 01:18:44.310
+hugo bowne-anderson: an HBALI. So this is… I've literally just copy and pasted, a while ago, my LinkedIn profile. So you've got a whole bunch of noise around it as well, right? So let's see…
+
+544
+01:18:44.490 --> 01:18:46.140
+hugo bowne-anderson: See how that works?
+
+545
+01:18:48.490 --> 01:18:50.090
+hugo bowne-anderson: And I do want you all to…
+
+546
+01:18:50.360 --> 01:18:55.150
+hugo bowne-anderson: Code along. You'll see that, This process is…
+
+547
+01:18:55.680 --> 01:19:00.319
+hugo bowne-anderson: No. A keyboard interrupted it with, CTRL-C to close that process.
+
+548
+01:19:00.480 --> 01:19:07.370
+hugo bowne-anderson: Great, so what I'm going to do now, is… do… Python?
+
+549
+01:19:08.860 --> 01:19:13.219
+hugo bowne-anderson: 1A, at querygemini.py.
+
+550
+01:19:15.440 --> 01:19:18.200
+hugo bowne-anderson: And so, this is gonna run this code.
+
+551
+01:19:18.380 --> 01:19:25.249
+hugo bowne-anderson: And it's gonna send the document in some form, and my query or something, to…
+
+552
+01:19:25.940 --> 01:19:28.680
+hugo bowne-anderson: Great. So look, we see the output.
+
+553
+01:19:29.200 --> 01:19:38.049
+hugo bowne-anderson: This individual's name is Hugo Van Anderson. Professional experience, education, licenses, certification, Oh, yeah, look at…
+
+554
+01:19:39.430 --> 01:19:43.470
+hugo bowne-anderson: Introduction to Data Science with Coursera. Did anyone do that course in 2014?
+
+555
+01:19:43.620 --> 01:19:45.520
+hugo bowne-anderson: Incredible. I've forgotten about that.
+
+556
+01:19:45.660 --> 01:19:46.450
+hugo bowne-anderson: Okay.
+
+557
+01:19:47.150 --> 01:19:58.940
+hugo bowne-anderson: Great, so that worked, right? So we've been able to build a basic retrieval system really easily, and if you want to go in and do the OpenAI version.
+
+558
+01:19:59.070 --> 01:20:06.850
+hugo bowne-anderson: Definitely do. Also, do the Clawed version as well. Now, something you'll find that's wacky is that
+
+559
+01:20:07.040 --> 01:20:18.690
+hugo bowne-anderson: if you only have a Claude API key and not an OpenAI one, it won't work. The Claude version won't. It's because Claude doesn't have embeddings models, and under the hood, Llama Index calls…
+
+560
+01:20:18.710 --> 01:20:31.180
+hugo bowne-anderson: an OpenAI model. That's why I had to specify the specific embedding in the Gemini version. So there's all types of abstractions happening, even down to that, which we need to be very careful with. So…
+
+561
+01:20:31.330 --> 01:20:35.270
+hugo bowne-anderson: Now we've run our first app. Let's have a think about what we want to do next.
+
+562
+01:20:37.970 --> 01:20:46.569
+hugo bowne-anderson: And as I said, I appreciate I'm not going through all the code in detail yet, but it's really to give a sense of how we think about building these systems.
+
+563
+01:20:46.830 --> 01:20:51.139
+hugo bowne-anderson: Okay, so… It scrolled down for some reason.
+
+564
+01:20:55.960 --> 01:21:02.090
+hugo bowne-anderson: And I would encourage you, if you do have the other API keys, to see the different types of responses. I mean, GPT-5 and…
+
+565
+01:21:02.240 --> 01:21:09.800
+hugo bowne-anderson: 4.5, Claude 4.5 have their own flavors that are quite distinct, from… Gemini.
+
+566
+01:21:10.120 --> 01:21:14.250
+hugo bowne-anderson: So now we're gonna add some interactivity. We're gonna add a front end, right?
+
+567
+01:21:14.610 --> 01:21:20.110
+hugo bowne-anderson: And I've described, essentially what happens here, but we're gonna have,
+
+568
+01:21:21.330 --> 01:21:30.560
+hugo bowne-anderson: The user, as you just saw I was able to, can upload a PDF, through Gradio. We're gonna have some text extraction through PyMU PDF.
+
+569
+01:21:30.720 --> 01:21:39.290
+hugo bowne-anderson: Gonna have some dynamic indexing, that works, so a new vector index, it stores the data on the fly, and then a query interface. So…
+
+570
+01:21:39.630 --> 01:21:43.209
+hugo bowne-anderson: Let's now have a look at that code to see how we've done that.
+
+571
+01:21:44.850 --> 01:21:48.380
+hugo bowne-anderson: So, once again, We do?
+
+572
+01:21:48.570 --> 01:21:55.280
+hugo bowne-anderson: Although imports, we set up the embedding as we did before, initialized the JAMA model, Now…
+
+573
+01:21:55.860 --> 01:22:00.420
+hugo bowne-anderson: we're extracting the text from the PDF, right? And we're using
+
+574
+01:22:00.690 --> 01:22:13.779
+hugo bowne-anderson: PMU PDF, which you get from Import Fix for… fits for a historical reason, I can't remember. But we're extracting the text from the PDF, then we're processing it and creating, the… the index that we need.
+
+575
+01:22:14.130 --> 01:22:21.519
+hugo bowne-anderson: Then we're querying it, as we did before, and what query are we putting in? That will be specified,
+
+576
+01:22:22.090 --> 01:22:24.060
+hugo bowne-anderson: When we… Just sick.
+
+577
+01:22:29.710 --> 01:22:36.279
+hugo bowne-anderson: Yes. So, what we have, give me one second.
+
+578
+01:22:37.510 --> 01:22:47.300
+hugo bowne-anderson: Yep, that's right. So, when we set… and this is the beauty of Gradio, I am actually, like, I know I'm saying some of these abstraction layers aren't fantastic.
+
+579
+01:22:47.300 --> 01:23:02.479
+hugo bowne-anderson: But Gradio is incredible to be able to ship, you know, prototypes to friends, family, colleagues, yourself. And what we're doing is, we're setting it up where we have a PDF upload, we have a query input, we have an output box, we have a submit button.
+
+580
+01:23:02.730 --> 01:23:10.090
+hugo bowne-anderson: And, the query button as well, okay? So… Let's now…
+
+581
+01:23:15.040 --> 01:23:16.439
+hugo bowne-anderson: Just execute that.
+
+582
+01:23:17.080 --> 01:23:20.680
+hugo bowne-anderson: to make sure… It's all good in the hood.
+
+583
+01:23:24.130 --> 01:23:26.780
+hugo bowne-anderson: Okay? So this is running locally.
+
+584
+01:23:27.400 --> 01:23:32.679
+hugo bowne-anderson: Right? Just note that it says, if you wanted to create a public link using Gradio, you could.
+
+585
+01:23:32.930 --> 01:23:42.059
+hugo bowne-anderson: Right? So I could create one that I could then share with all of you. Now, you may not all be able to query it at the same time, but… so let's just have a look here.
+
+586
+01:23:46.690 --> 01:23:48.940
+hugo bowne-anderson: So, now I'm going to drop
+
+587
+01:23:50.060 --> 01:23:53.950
+hugo bowne-anderson: the PDF here, and say, tell me about this person.
+
+588
+01:23:56.240 --> 01:23:57.380
+hugo bowne-anderson: And I'll zoom in a bit.
+
+589
+01:24:03.370 --> 01:24:07.890
+hugo bowne-anderson: Okay, great. Worked, and… Looks okay, to me.
+
+590
+01:24:11.270 --> 01:24:18.190
+hugo bowne-anderson: So… Now that we've added… a front end. I'm gonna just CTRL-C.
+
+591
+01:24:18.530 --> 01:24:20.600
+hugo bowne-anderson: Out of that, now we've added a front end.
+
+592
+01:24:21.680 --> 01:24:26.330
+hugo bowne-anderson: The thing is, I've just done all these queries, right, which give me good information.
+
+593
+01:24:26.770 --> 01:24:28.110
+hugo bowne-anderson: About my system.
+
+594
+01:24:28.540 --> 01:24:29.380
+hugo bowne-anderson: Right?
+
+595
+01:24:29.990 --> 01:24:33.889
+hugo bowne-anderson: But I haven't… I can't access them at all anymore, they've just…
+
+596
+01:24:34.410 --> 01:24:42.430
+hugo bowne-anderson: disappeared somewhere, right? And I want to have observability, I want to be able to look at the conversations. I mean, I mentioned this in my introductory slides.
+
+597
+01:24:42.600 --> 01:25:02.270
+hugo bowne-anderson: Nathan spoke to it explicitly in the work he does at Carvana, like, being able to look at your conversations and see what works, what doesn't, in order to then iterate on your process is fundamental, right? So this brings in logging and observability. Now, in production, maybe you want to, you know, use something
+
+598
+01:25:02.510 --> 01:25:19.109
+hugo bowne-anderson: That isn't SQLite, but for these purposes, in spinning up a, you know, an initial MVP, logging with SQLite is one of my favorite things to do. So, what we're gonna do in 3appLog.py is,
+
+599
+01:25:20.140 --> 01:25:26.600
+hugo bowne-anderson: extend it by adding SQLite Logging to track queries and responses.
+
+600
+01:25:26.730 --> 01:25:27.670
+hugo bowne-anderson: Okay?
+
+601
+01:25:27.790 --> 01:25:30.259
+hugo bowne-anderson: But we still won't be able to see prompts, because we don't know.
+
+602
+01:25:30.290 --> 01:25:48.450
+hugo bowne-anderson: what prompt is being sent to the LLM. And that's a subtle distinction, but the query is what the user puts in, then the prompt is essentially the query and the context and whatever is sent to the LLM, okay? So, let's now look at 3appLog.py.
+
+603
+01:25:48.860 --> 01:25:50.410
+hugo bowne-anderson: We have our imports again.
+
+604
+01:25:50.900 --> 01:25:53.679
+hugo bowne-anderson: Set up the embedding model, initialize the LLM,
+
+605
+01:25:53.940 --> 01:25:58.209
+hugo bowne-anderson: Name our database file, initialize it.
+
+606
+01:25:58.850 --> 01:26:04.320
+hugo bowne-anderson: And we're putting in timestamp, PDF name, query, response, And then…
+
+607
+01:26:04.610 --> 01:26:13.169
+hugo bowne-anderson: everything else is essentially what we did. We've got extract text, we've got the process PDF, and then we've got the log, so this logs the interaction, of course.
+
+608
+01:26:13.460 --> 01:26:20.680
+hugo bowne-anderson: Then we have querying, and we're adding just a bit of, error catching here, and then we've got our Gradio interface.
+
+609
+01:26:23.050 --> 01:26:29.550
+hugo bowne-anderson: So… the attentive… person in the Zoom room.
+
+610
+01:26:30.030 --> 01:26:34.270
+hugo bowne-anderson: may have noticed that I already ran Python 3.
+
+611
+01:26:35.850 --> 01:26:47.880
+hugo bowne-anderson: to make sure my environment was working. And so, we would expect to see a SQLite database, because I've already run this. So, let's have a look, and yes, we do have that database here. So, we've already done one query there.
+
+612
+01:26:48.020 --> 01:26:50.130
+hugo bowne-anderson: So that, that should be stored there.
+
+613
+01:26:50.470 --> 01:26:52.759
+hugo bowne-anderson: Having said that, let's run it again.
+
+614
+01:27:03.910 --> 01:27:04.980
+hugo bowne-anderson: Okay, great.
+
+615
+01:27:07.410 --> 01:27:10.570
+hugo bowne-anderson: So we have this… Application here.
+
+616
+01:27:11.030 --> 01:27:16.410
+hugo bowne-anderson: Once again… I'm going to drag this here and say, who is John?
+
+617
+01:27:18.380 --> 01:27:22.210
+hugo bowne-anderson: So, I'm kind of bored with asking who I am or stuff about me.
+
+618
+01:27:24.820 --> 01:27:35.960
+hugo bowne-anderson: The provided information does not contain any details about a person named John. That's pretty good. It isn't the answer I got before when I said… said, who is John, but this will have been logged, to our database now.
+
+619
+01:27:37.120 --> 01:27:53.850
+hugo bowne-anderson: So I hope everyone who's, coding along and executing along… well, not coding along, but executing along, was able to, run as many of those as possible, and if any issues, we can debug, at any point, and perhaps that's happening in Discord right now.
+
+620
+01:27:55.400 --> 01:28:00.369
+hugo bowne-anderson: And so… Now that we've… We built an app.
+
+621
+01:28:00.630 --> 01:28:04.700
+hugo bowne-anderson: With logging, it's time to look at our…
+
+622
+01:28:05.430 --> 01:28:13.310
+hugo bowne-anderson: Look at our traces, and I love using dataset to do so, and if somebody wants to put the link to, dataset.
+
+623
+01:28:13.310 --> 01:28:28.059
+hugo bowne-anderson: in Discord do, this is a tool… Simon Willison, who, you know, a bunch of people might know. If you don't know Simon Willison, definitely follow his blog. Read his blog daily, in all honesty, to be up to date with everything that's happened in…
+
+624
+01:28:28.300 --> 01:28:35.570
+hugo bowne-anderson: the AI space. And this is a tool he built years ago, before, our ChatGBT, our collective ChatGBT moment.
+
+625
+01:28:36.510 --> 01:28:47.280
+hugo bowne-anderson: A lot of people, a lot of technical people use it. One thing I really love is that a lot of, data journalists use it as well. So it's actually fantastic for data exploration, right? And so…
+
+626
+01:28:47.400 --> 01:28:50.159
+hugo bowne-anderson: Let's just see what it does to use it
+
+627
+01:28:50.410 --> 01:28:53.950
+hugo bowne-anderson: It's in our environment, so installed. We're gonna execute
+
+628
+01:28:54.620 --> 01:28:58.359
+hugo bowne-anderson: So, just to get a bit more space here, I'm gonna clear this.
+
+629
+01:29:00.350 --> 01:29:03.379
+hugo bowne-anderson: So let's execute data set.
+
+630
+01:29:05.390 --> 01:29:06.640
+hugo bowne-anderson: And then the name?
+
+631
+01:29:08.780 --> 01:29:11.769
+hugo bowne-anderson: And so it's spun up a little server.
+
+632
+01:29:14.790 --> 01:29:18.850
+hugo bowne-anderson: Which gives me a basic UI to start going in, so…
+
+633
+01:29:19.990 --> 01:29:23.330
+hugo bowne-anderson: There are 6 rows in one table. Let's have a look.
+
+634
+01:29:24.260 --> 01:29:26.749
+hugo bowne-anderson: Okay, the table's called Interactions.
+
+635
+01:29:29.050 --> 01:29:35.889
+hugo bowne-anderson: Right, and it has all the things… I mean, the first app, when I spun it up, yeah, remember I did several queries?
+
+636
+01:29:36.000 --> 01:29:39.150
+hugo bowne-anderson: At the start. So, we can now see.
+
+637
+01:29:39.520 --> 01:29:40.940
+hugo bowne-anderson: All my logs.
+
+638
+01:29:41.160 --> 01:29:44.309
+hugo bowne-anderson: from… My interactions, right?
+
+639
+01:29:44.450 --> 01:29:51.509
+hugo bowne-anderson: And so, hey, who is John? Provided information does not contain. Tell me lots of things about this PDF. Document provides a comprehensive guide.
+
+640
+01:29:52.270 --> 01:29:54.940
+hugo bowne-anderson: For knowledge workers, what on earth is…
+
+641
+01:30:00.760 --> 01:30:05.410
+hugo bowne-anderson: How did… When was that one? Because I just spun up this Codespace.
+
+642
+01:30:06.410 --> 01:30:12.389
+hugo bowne-anderson: I wonder whether I accidentally committed something to GitHub. Sorry for jumping around a bit, I just wanna…
+
+643
+01:30:15.990 --> 01:30:21.759
+hugo bowne-anderson: Yep So, you'll probably see that as well. I…
+
+644
+01:30:23.900 --> 01:30:30.650
+hugo bowne-anderson: probably it would be good to have that, in a gitignore file. It hasn't happened before, though, I think it used to be.
+
+645
+01:30:30.760 --> 01:30:36.100
+hugo bowne-anderson: Anyway… Back to it. We can immediately see, all…
+
+646
+01:30:37.090 --> 01:30:40.399
+hugo bowne-anderson: All our, traces and conversations.
+
+647
+01:30:40.500 --> 01:30:41.480
+hugo bowne-anderson: And…
+
+648
+01:30:41.630 --> 01:30:48.790
+hugo bowne-anderson: You can also, if you had more, you can do all types of SQL in the app, which is fantastic. What's more.
+
+649
+01:30:49.050 --> 01:31:02.279
+hugo bowne-anderson: is you can export to anything. You can export to CSV, for example, I'll do that now. And then you can load into a spreadsheet, or whatever it may be, in order to inspect all of your logs and traces.
+
+650
+01:31:02.780 --> 01:31:03.730
+hugo bowne-anderson: And…
+
+651
+01:31:04.540 --> 01:31:15.110
+hugo bowne-anderson: As we'll see, some of the highest alpha you can get, in evaluating and iterating really is looking at your traces in a spreadsheet, giving them
+
+652
+01:31:15.300 --> 01:31:23.080
+hugo bowne-anderson: pass or fail, giving them a reason, and then figuring out how to iterate… iterate quickly, right? So, this was…
+
+653
+01:31:23.560 --> 01:31:27.110
+hugo bowne-anderson: a whirlwind tour in building an MVP,
+
+654
+01:31:27.110 --> 01:31:43.700
+hugo bowne-anderson: getting stuck in proof-of-concept purgatory, and then adding the few things that will help us in the software development lifecycle. So, of course, adding a front end that makes it easy to work with and play around with, then started logging, and then visualizing logs as well.
+
+655
+01:31:43.910 --> 01:31:45.389
+hugo bowne-anderson: Now…
+
+656
+01:31:45.930 --> 01:31:57.279
+hugo bowne-anderson: part of the homework, and this is something we'll do throughout the course, before I go to the optional deploying the Gradio app on Modal, which I do want to get to, because it's going to be super fun,
+
+657
+01:31:57.710 --> 01:32:05.620
+hugo bowne-anderson: I will say that… The homework, essentially, is just to rip out Llama Index, and…
+
+658
+01:32:05.700 --> 01:32:11.939
+hugo bowne-anderson: So, the goal is to build a version of this Gradio app, so that Llama Index isn't involved at all.
+
+659
+01:32:11.970 --> 01:32:29.690
+hugo bowne-anderson: and it sends prompts directly to the LLM without using, frameworks, okay? And just to be clear, Lama Index was just an example here. Like, the abstraction layer provided by most frameworks introduced these types of challenges, right, initially. So… and the steps for doing the homework are to set up your API key.
+
+660
+01:32:29.760 --> 01:32:31.800
+hugo bowne-anderson: Then test the direct API call.
+
+661
+01:32:32.120 --> 01:32:45.390
+hugo bowne-anderson: read in, the local text data, like my LinkedIn, but feel free to use any, and actually, yeah, probably don't use mine. Then combine the document and query in a prompt.
+
+662
+01:32:45.700 --> 01:32:47.150
+hugo bowne-anderson: Build the interface.
+
+663
+01:32:47.450 --> 01:33:05.640
+hugo bowne-anderson: add prompt logging, and use… use dataset, or whatever it is to… to inspect, and excited to see what tools you use and decide to use here. We'll also spin up a homework channel, Homework One channel in Discord for people who want to share solutions or chat about it, and…
+
+664
+01:33:05.740 --> 01:33:11.419
+hugo bowne-anderson: the builders in the Builders Clubs will spend part of the time chatting with people about the homework as well.
+
+665
+01:33:12.480 --> 01:33:18.350
+hugo bowne-anderson: So… Now I'm going to deploy to modal.
+
+666
+01:33:18.530 --> 01:33:22.970
+hugo bowne-anderson: And… I want anyone who's coding along here.
+
+667
+01:33:23.530 --> 01:33:25.199
+hugo bowne-anderson: I want you to do the same.
+
+668
+01:33:25.410 --> 01:33:30.170
+hugo bowne-anderson: Okay, so we're gonna see whether we can all deploy this thing to modal.
+
+669
+01:33:30.960 --> 01:33:35.870
+hugo bowne-anderson: And… actually, can I… could we just get a litmus test, Brad, a sense of…
+
+670
+01:33:35.980 --> 01:33:39.490
+hugo bowne-anderson: Who was able to spin up These apps?
+
+671
+01:33:51.780 --> 01:33:53.900
+hugo bowne-anderson: Got a couple of yeses, fantastic.
+
+672
+01:33:54.420 --> 01:33:58.190
+hugo bowne-anderson: Oh yeah, and Nathan's point of…
+
+673
+01:33:59.970 --> 01:34:13.700
+hugo bowne-anderson: logging to JSON in a folder, great. Malike, to your question, for complex files with tables and images and that type of stuff, we'll be getting to that later in the course with respect to multimodal systems in particular.
+
+674
+01:34:13.810 --> 01:34:21.969
+hugo bowne-anderson: And actually, you perhaps want to use different… different models and systems for different components as well.
+
+675
+01:34:22.990 --> 01:34:29.280
+hugo bowne-anderson: So… What we're gonna do is, we're going to…
+
+676
+01:34:29.940 --> 01:34:36.559
+hugo bowne-anderson: create a Modal account, everyone. And Modal is giving us all $500 of free credits,
+
+677
+01:34:38.290 --> 01:34:53.859
+hugo bowne-anderson: And for those who, don't know Modal, it's a serverless, really easy way to spin up, Python applications, and it's really infrastructure as code, so you use decorators, as we'll see, and that type of stuff to get your code working and running. So…
+
+678
+01:34:54.280 --> 01:35:07.599
+hugo bowne-anderson: I've got a modal account, I've got, like, a burner, Gmail that I'm… I'm gonna just create a new account, and so whatever onboarding flow you're doing, I'm doing as well. And so, if you go to modal.com and click sign up.
+
+679
+01:35:08.860 --> 01:35:11.380
+hugo bowne-anderson: I'm gonna do continue with Google.
+
+680
+01:35:13.980 --> 01:35:21.109
+hugo bowne-anderson: And… this is my burner account, Hugo, LMAO, Hugo at gmail.com. Don't email me there, it's unmonitored.
+
+681
+01:35:23.310 --> 01:35:27.260
+hugo bowne-anderson: Or, don't expect a response. Okay, I'm gonna continue.
+
+682
+01:35:28.570 --> 01:35:33.300
+hugo bowne-anderson: And I've literally never… logged in here. With this, okay? So…
+
+683
+01:35:34.490 --> 01:35:37.879
+hugo bowne-anderson: How are you planning? Personal use? How did I hear?
+
+684
+01:35:40.250 --> 01:35:41.200
+hugo bowne-anderson: I mean…
+
+685
+01:35:46.340 --> 01:35:50.700
+hugo bowne-anderson: Okay, now, I'm not going to download and configure the Python client.
+
+686
+01:35:51.040 --> 01:35:58.589
+hugo bowne-anderson: because we've already downloaded it in the Codespace. We will need to configure it, but I'm not gonna use…
+
+687
+01:35:58.790 --> 01:36:00.360
+hugo bowne-anderson: These instructions here.
+
+688
+01:36:00.660 --> 01:36:04.150
+hugo bowne-anderson: What I am gonna do, though…
+
+689
+01:36:06.430 --> 01:36:09.600
+hugo bowne-anderson: is I'm going to create a secret. So let's just go back to the notebook.
+
+690
+01:36:13.100 --> 01:36:16.529
+hugo bowne-anderson: Huh. I can just do this now. I'm not gonna create the secret yet.
+
+691
+01:36:18.740 --> 01:36:20.009
+hugo bowne-anderson: I'm going to…
+
+692
+01:36:23.540 --> 01:36:26.430
+hugo bowne-anderson: Just connect this modal here.
+
+693
+01:36:28.320 --> 01:36:38.269
+hugo bowne-anderson: Oh, oh, I'm so sorry, please… well, you can always do this afterwards, use the email address you used to sign up to the course.
+
+694
+01:36:39.240 --> 01:36:45.549
+hugo bowne-anderson: Because that's how we're going to get you your free credits. So you do… and sincerest apologies for not mentioning that.
+
+695
+01:36:47.590 --> 01:36:52.250
+hugo bowne-anderson: You need to create an account with the email address you signed up to the course with.
+
+696
+01:36:52.580 --> 01:37:00.150
+hugo bowne-anderson: And you can do that after as well, and you don't need to put anything here, so… modal… token…
+
+697
+01:37:03.270 --> 01:37:07.869
+hugo bowne-anderson: New, and it says, please go to this URL manually and complete the flow.
+
+698
+01:37:11.050 --> 01:37:13.809
+hugo bowne-anderson: Wilma, I would ask that you just create
+
+699
+01:37:13.990 --> 01:37:19.590
+hugo bowne-anderson: a new account with your email, and then afterwards deactivate your account, and I do apologize for that.
+
+700
+01:37:22.550 --> 01:37:28.900
+hugo bowne-anderson: So I've clicked on the URL it gave me to create a token for the workspace Hugo LMAO,
+
+701
+01:37:29.020 --> 01:37:30.520
+hugo bowne-anderson: Hugo, okay?
+
+702
+01:37:31.210 --> 01:37:32.430
+hugo bowne-anderson: Authorize?
+
+703
+01:37:36.360 --> 01:37:39.310
+hugo bowne-anderson: And look, token verified successfully.
+
+704
+01:37:39.860 --> 01:37:41.000
+hugo bowne-anderson: Very cool.
+
+705
+01:37:42.140 --> 01:37:47.440
+hugo bowne-anderson: Now… We have a Gemini key locally, or in our code space.
+
+706
+01:37:47.680 --> 01:37:50.370
+hugo bowne-anderson: But what we wanna do is…
+
+707
+01:37:50.880 --> 01:37:56.079
+hugo bowne-anderson: make sure Modal has access to our Gemini key, right? So how do we do that?
+
+708
+01:37:57.450 --> 01:38:01.880
+hugo bowne-anderson: Go to modal.com.secrets, just gonna click on that.
+
+709
+01:38:03.230 --> 01:38:04.540
+hugo bowne-anderson: I'm already logged in.
+
+710
+01:38:05.130 --> 01:38:07.720
+hugo bowne-anderson: And then, Create New Secret.
+
+711
+01:38:08.350 --> 01:38:10.350
+hugo bowne-anderson: Now, we're gonna choose…
+
+712
+01:38:10.880 --> 01:38:16.090
+hugo bowne-anderson: custom. If we were using Anthropic or OpenAI, you can do those, there's Hugging Face.
+
+713
+01:38:17.130 --> 01:38:21.150
+hugo bowne-anderson: Google Cloud didn't quite work for me last time, so I'm just gonna create a custom one.
+
+714
+01:38:21.420 --> 01:38:22.280
+hugo bowne-anderson: And…
+
+715
+01:38:28.550 --> 01:38:37.579
+hugo bowne-anderson: Let's see… So… We'll… I see there are concerns with the email address, we'll… we'll figure it out.
+
+716
+01:38:37.990 --> 01:38:39.180
+hugo bowne-anderson: Afterwards.
+
+717
+01:38:39.450 --> 01:38:45.920
+hugo bowne-anderson: So, the secret name will be… Gemini?
+
+718
+01:38:47.160 --> 01:38:51.859
+hugo bowne-anderson: And… The environment variable name will be Google API key.
+
+719
+01:38:59.450 --> 01:39:00.820
+hugo bowne-anderson: And I want to put…
+
+720
+01:39:01.090 --> 01:39:08.599
+hugo bowne-anderson: the API key there. So, I'm gonna go to my AI Studio again, and you… or you can get it from your environment file. Whoop, sorry.
+
+721
+01:39:09.620 --> 01:39:10.790
+hugo bowne-anderson: I'm gonna put it there.
+
+722
+01:39:20.300 --> 01:39:24.460
+hugo bowne-anderson: Cool. Okay. So that's there, right? And you can see…
+
+723
+01:39:24.610 --> 01:39:30.870
+hugo bowne-anderson: Modal provides $30 free credits, it gives me 5 now, so I can actually execute… I can run my…
+
+724
+01:39:31.110 --> 01:39:32.860
+hugo bowne-anderson: my code, I think.
+
+725
+01:39:34.690 --> 01:39:41.060
+hugo bowne-anderson: So, what I'm going to do is I'm going to run modal deploy modal wrapper, and let that start running.
+
+726
+01:39:41.330 --> 01:39:46.140
+hugo bowne-anderson: And… And then, we'll… I'm sorry.
+
+727
+01:39:46.350 --> 01:39:50.540
+hugo bowne-anderson: I do need to… Did I not put this…
+
+728
+01:39:51.820 --> 01:39:56.280
+hugo bowne-anderson: Yes. We need to go to Deploy. The deploy folder, so CD…
+
+729
+01:39:56.580 --> 01:40:10.210
+hugo bowne-anderson: Deploy, and let's just look in our local file system. In deploy, we have an app frontend and the modal wrapper. So the app frontend is essentially most of the code we've written, then modal wrapper is what packages it up, essentially, to run as code on modal.
+
+730
+01:40:11.650 --> 01:40:13.450
+hugo bowne-anderson: And… Oop!
+
+731
+01:40:14.340 --> 01:40:17.090
+hugo bowne-anderson: And now… Before we look at…
+
+732
+01:40:19.200 --> 01:40:23.640
+hugo bowne-anderson: the modal code, I'm just going to… Run.
+
+733
+01:40:25.570 --> 01:40:29.780
+hugo bowne-anderson: modal… Deploy.
+
+734
+01:40:30.190 --> 01:40:31.530
+hugo bowne-anderson: Modal Rep on?
+
+735
+01:40:31.810 --> 01:40:32.960
+hugo bowne-anderson: Not be why?
+
+736
+01:40:36.490 --> 01:40:38.800
+hugo bowne-anderson: Once again, hopefully the… okay, cool!
+
+737
+01:40:40.620 --> 01:40:50.320
+hugo bowne-anderson: It's adding my packages… that's creating… amount on modal… All of those things…
+
+738
+01:41:08.290 --> 01:41:12.360
+hugo bowne-anderson: Amazing. So while that's running, let's…
+
+739
+01:41:12.830 --> 01:41:15.189
+hugo bowne-anderson: Just have a look at the file.
+
+740
+01:41:15.290 --> 01:41:23.059
+hugo bowne-anderson: And we've actually got a guest talk, later this week as part of the workshop, so it's not outside workshop time, from,
+
+741
+01:41:23.350 --> 01:41:30.599
+hugo bowne-anderson: been at Modal. So, we'll learn a bit more then. But what's happening in Modal Wrapper? It's importing
+
+742
+01:41:31.150 --> 01:41:35.380
+hugo bowne-anderson: all the app blocks we wrote before, essentially.
+
+743
+01:41:35.690 --> 01:41:42.769
+hugo bowne-anderson: sort of the front-end app, like the Gradio stuff, and, you know, everything we had there, essentially. Then, it's creating,
+
+744
+01:41:43.160 --> 01:41:51.049
+hugo bowne-anderson: an image, right? So, this is an image that then gets served in Modal, essentially, where all our code runs, okay?
+
+745
+01:41:51.810 --> 01:41:57.440
+hugo bowne-anderson: Then, we're defining the modal app, container, and telling it what image to use.
+
+746
+01:41:58.690 --> 01:42:17.240
+hugo bowne-anderson: And then we're serving it. We're using… and these details don't particularly matter for the time being. We're using a fast API wrapper, we're, telling it how many requests, to take, as a maximum. We're adding the secret, and we're telling it how many containers, or how many instances, right?
+
+747
+01:42:17.240 --> 01:42:34.959
+hugo bowne-anderson: And then we're defining the local entry point. So, once again, if you're really interested in modal and how these things work, definitely check out the documentation. I'm happy to help through this code, but it is relatively boilerplate modal code, and…
+
+748
+01:42:35.180 --> 01:42:39.889
+hugo bowne-anderson: What we'll see now is we can view the deployment, so…
+
+749
+01:42:40.580 --> 01:42:44.379
+hugo bowne-anderson: I'm going to copy and paste… actually, I wonder if I can just… yeah.
+
+750
+01:42:45.380 --> 01:42:48.260
+hugo bowne-anderson: right-click, Hmm.
+
+751
+01:42:48.730 --> 01:42:50.039
+hugo bowne-anderson: I'll copy and paste it.
+
+752
+01:42:54.150 --> 01:42:58.769
+hugo bowne-anderson: So what we see in modal now, Is that we have…
+
+753
+01:43:02.530 --> 01:43:13.530
+hugo bowne-anderson: This app, but it's not getting any traffic, so let's… So it's served, Let's… Let's try to send it.
+
+754
+01:43:14.100 --> 01:43:15.230
+hugo bowne-anderson: some traffic.
+
+755
+01:43:18.640 --> 01:43:26.999
+hugo bowne-anderson: So I'm gonna do something… slightly cheeky. I'm going to just share both.
+
+756
+01:43:29.310 --> 01:43:30.710
+hugo bowne-anderson: my screens?
+
+757
+01:43:37.490 --> 01:43:38.260
+hugo bowne-anderson: White.
+
+758
+01:43:50.010 --> 01:43:50.810
+hugo bowne-anderson: Okay.
+
+759
+01:43:51.120 --> 01:43:52.879
+hugo bowne-anderson: Great, I thought it had disappeared.
+
+760
+01:43:53.200 --> 01:43:56.749
+hugo bowne-anderson: But I… I want to be able to show… share them both at once.
+
+761
+01:43:57.440 --> 01:44:03.080
+hugo bowne-anderson: Can… can people see on the left-hand side Gradio, and then people see Modal on the right-hand side?
+
+762
+01:44:04.110 --> 01:44:08.160
+hugo bowne-anderson: So I'm gonna zoom in here. What you can see is, once I spun it up.
+
+763
+01:44:09.780 --> 01:44:20.440
+hugo bowne-anderson: you know, this started… I started getting some activity here. It served it. Before it said zero containers live, but now I've spun up the app, it says one container live.
+
+764
+01:44:20.630 --> 01:44:29.579
+hugo bowne-anderson: And… now, I'm going to… Actually, yeah, this is what I dropped before. It's a PDF,
+
+765
+01:44:30.050 --> 01:44:32.359
+hugo bowne-anderson: The workshop slides from today.
+
+766
+01:44:32.840 --> 01:44:36.049
+hugo bowne-anderson: Tell me all about these… this slide deck.
+
+767
+01:44:38.900 --> 01:44:44.730
+hugo bowne-anderson: Okay, so… Now we can see something's running, it's…
+
+768
+01:44:45.710 --> 01:44:48.029
+hugo bowne-anderson: Let's… let's zoom in here. Oh!
+
+769
+01:44:49.280 --> 01:44:55.069
+hugo bowne-anderson: Great. This slide deck outlines a course by Hugo, blah blah blah blah blah… yeah. Okay.
+
+770
+01:44:55.290 --> 01:45:03.300
+hugo bowne-anderson: Fantastic, and it mentions the API credits at the end as well. So, what we've seen is that
+
+771
+01:45:06.810 --> 01:45:14.650
+hugo bowne-anderson: Great! Modal has run it, it's pinging Gemini from Modal, Now… I need to convince you
+
+772
+01:45:15.050 --> 01:45:23.659
+hugo bowne-anderson: that this is actually deployed, right? Because I don't… I don't trust myself. Why isn't it just the Codespace working? Well, we can see there's no process running here.
+
+773
+01:45:23.910 --> 01:45:27.840
+hugo bowne-anderson: To begin with, but I'm gonna do one better. I'm gonna close this Codespace.
+
+774
+01:45:28.680 --> 01:45:30.190
+hugo bowne-anderson: Famous last words.
+
+775
+01:45:30.960 --> 01:45:36.129
+hugo bowne-anderson: And… Remember, it was called Reimagining Dollop? I'm gonna delete this Codespace.
+
+776
+01:45:40.040 --> 01:45:43.600
+hugo bowne-anderson: I mean, this is gonna be brutal, but… Blitz?
+
+777
+01:45:44.690 --> 01:45:51.080
+hugo bowne-anderson: Now, drag another PDF there, which will be my… LinkedIn profile.
+
+778
+01:45:54.850 --> 01:45:59.409
+hugo bowne-anderson: What is this document?
+
+779
+01:46:03.020 --> 01:46:16.059
+hugo bowne-anderson: Do we see modal being pinged? This document is a professional resume. Okay, great, thank you for being the most terse, unverbose LLM I've ever spoken with. Tell me everything about this document.
+
+780
+01:46:28.980 --> 01:46:34.330
+hugo bowne-anderson: Okay, great. Now… It provides me a very long response, and we can see…
+
+781
+01:46:35.630 --> 01:46:57.430
+hugo bowne-anderson: That's what was happening, on modal, and it's totally independent of my Codespace. What that means, of course, why this is so important, this part of the deployment story, I mean, we've done a lot of things. We've gotten into POC Purgatory, we've then seen how we can, add a front end, add observability, and tracing, and start looking at our data, but we want to make sure we can serve things which…
+
+782
+01:46:57.690 --> 01:47:10.050
+hugo bowne-anderson: still deployed when I close my laptop and, you know, have dinner at night, right? So this is a very important part of the story that I wanted to make sure we could get up and running with as soon as possible.
+
+783
+01:47:10.760 --> 01:47:16.279
+hugo bowne-anderson: Now, for the final thing, what I'm going to do is, I… I appreciate… I'm just gonna look at…
+
+784
+01:47:18.980 --> 01:47:31.129
+hugo bowne-anderson: Discord. I would… so, yes, I will clarify the modal setup with emails. Brad doesn't necessarily have the information, so I'm happy to, and I was planning on doing so.
+
+785
+01:47:31.290 --> 01:47:48.589
+hugo bowne-anderson: what I wanted to do was… well, what I need to do is share the email addresses of everyone in the course, so that when they get the modal credits, they can be verified. What I'm going to do, instead of using your email addresses, because I appreciate…
+
+786
+01:47:49.050 --> 01:48:07.029
+hugo bowne-anderson: I spoke too quickly and didn't get you to sign up with the correct email address. If everyone can just ping me the email address that they used to sign up with, then I'll make sure that those accounts retain the credits that we're going to get.
+
+787
+01:48:07.040 --> 01:48:13.660
+hugo bowne-anderson: Right now. And, feel free to send me a DM on Discord, or to…
+
+788
+01:48:14.380 --> 01:48:21.680
+hugo bowne-anderson: just email me. And I'll share a message in Discord and share that in an email as well. But…
+
+789
+01:48:24.050 --> 01:48:31.200
+hugo bowne-anderson: what I really want to do is see if we can… Pastor tried this earlier, and…
+
+790
+01:48:31.550 --> 01:48:38.680
+hugo bowne-anderson: And he got… Modal seems to have automated their credit process, so I'm gonna see if we can all just get our credits right now.
+
+791
+01:48:39.010 --> 01:48:41.560
+hugo bowne-anderson: We'll, see if we can do that.
+
+792
+01:48:42.180 --> 01:48:53.609
+hugo bowne-anderson: Live, one second… So… Can you see… GitHub, everyone? I'm… yep.
+
+793
+01:48:55.630 --> 01:49:04.780
+hugo bowne-anderson: Super cool. So… how do I want to… do this…
+
+794
+01:49:05.260 --> 01:49:08.340
+hugo bowne-anderson: Let me make sure I get this right. Yep, I'm just gonna bring up…
+
+795
+01:49:08.560 --> 01:49:10.849
+hugo bowne-anderson: the document where I have the details.
+
+796
+01:49:24.840 --> 01:49:25.780
+hugo bowne-anderson: And…
+
+797
+01:49:29.310 --> 01:49:30.610
+hugo bowne-anderson: I'm pasting it.
+
+798
+01:49:31.670 --> 01:49:36.570
+hugo bowne-anderson: In the workshop channel, And we're gonna do this together.
+
+799
+01:49:37.540 --> 01:49:38.500
+hugo bowne-anderson: Right now.
+
+800
+01:49:39.710 --> 01:49:44.260
+hugo bowne-anderson: And hopefully, get all our… Sweet modal credits.
+
+801
+01:49:49.350 --> 01:49:56.289
+hugo bowne-anderson: Oh yeah, a tip for ensuring you don't burn your credits, spin things down after you use them. Hey Brad, what's up?
+
+802
+01:49:56.710 --> 01:50:13.150
+brad: Yeah, I was just going to say really quick, we can punt this till after, but they might want to be careful with the email. Modal might have already whitelisted the emails for the credits, but you can change your email, but it only changes the notification email, not the IDP, and so if people want to log in with their GitHub, we might want to ask Modal if they can.
+
+803
+01:50:13.150 --> 01:50:24.050
+hugo bowne-anderson: No, no, so my modal hasn't whitelisted anything. Pasta was able to do it regardless, and I'm… I'm… so I think they just apply the credits, and I send them, and anything that they… they've assigned, they'll… they'll spin down.
+
+804
+01:50:25.120 --> 01:50:31.110
+Natalia Rodnova: I just checked, so when I did it in April, I used my non-Google account.
+
+805
+01:50:31.110 --> 01:50:45.440
+Natalia Rodnova: and not… not GitHub account, and it all works, but now it tries to create, you know, sign up, and it only gives you GitHub, Google, and then SSO for organizations.
+
+806
+01:50:46.720 --> 01:50:47.190
+hugo bowne-anderson: Right.
+
+807
+01:50:47.190 --> 01:50:56.099
+Natalia Rodnova: So I'm thinking… I'm thinking if you create a Google account using your non-Google email, which is possible, you might get in, but it seems like…
+
+808
+01:50:56.100 --> 01:50:56.780
+hugo bowne-anderson: So, yeah, some…
+
+809
+01:50:56.780 --> 01:50:58.209
+Natalia Rodnova: Nothing changed there.
+
+810
+01:50:58.520 --> 01:51:01.660
+hugo bowne-anderson: Yeah, the new instruction is just…
+
+811
+01:51:01.940 --> 01:51:10.620
+hugo bowne-anderson: use whatever authentication works for you, and just let me know what email address you've used, and I'll make sure that you get to keep your credits.
+
+812
+01:51:16.410 --> 01:51:24.060
+hugo bowne-anderson: And what is my modal… Workspace name… Okay.
+
+813
+01:51:30.010 --> 01:51:30.990
+hugo bowne-anderson: So I do…
+
+814
+01:51:32.190 --> 01:51:37.759
+hugo bowne-anderson: Apologize for that kerfuffle, but it's definitely… I mean, if it's worth 500 bucks, it's worth 500 bucks.
+
+815
+01:51:37.980 --> 01:51:42.829
+hugo bowne-anderson: And if you use GitHub to sign up, yeah, just let me know what email address is associated with your GitHub.
+
+816
+01:51:46.570 --> 01:51:50.790
+hugo bowne-anderson: And… I'll share a link to this repository, even though it's private.
+
+817
+01:51:57.540 --> 01:51:58.680
+hugo bowne-anderson: Check this out.
+
+818
+01:51:59.280 --> 01:52:09.139
+hugo bowne-anderson: Funnily, it added… It added the 30 on top of the 5, so I've got 530 now.
+
+819
+01:52:11.150 --> 01:52:12.250
+hugo bowne-anderson: Wow!
+
+820
+01:52:12.770 --> 01:52:16.829
+hugo bowne-anderson: Great, so… Yeah, people, keep posting if it… if it worked for you.
+
+821
+01:52:33.760 --> 01:52:46.540
+hugo bowne-anderson: Well, I appreciate everyone's patience with that, and the slight… if that's all that… the only problem the demo gods give us today, that it was slightly inconvenient to get $500 worth of cloud compute credits, I'm, you know, hashtag gratitude.
+
+822
+01:52:48.110 --> 01:52:56.519
+hugo bowne-anderson: Great. So, I'd just love for, you know, the next 5 or so minutes to answer
+
+823
+01:52:56.660 --> 01:53:00.929
+hugo bowne-anderson: Any questions? I mean, we've been chatting throughout, but,
+
+824
+01:53:01.190 --> 01:53:08.570
+hugo bowne-anderson: Yeah, anything people would like to talk about? I don't know, Brad, if there were any questions in… Discord?
+
+825
+01:53:09.420 --> 01:53:19.540
+hugo bowne-anderson: That, I mean, stuff around, like, Codespaces working, that type of stuff, we can… I think we can get to and debug, but were there any conceptual questions or about what we built today?
+
+826
+01:53:22.920 --> 01:53:29.139
+brad: I think they've mostly been answered, I'll have a look through now. Maybe people can put up their hand if they've got one still, a burning question.
+
+827
+01:53:29.770 --> 01:53:37.240
+hugo bowne-anderson: Yeah, if someone has a question, please do ask, and I will actually just show you one more thing, which is…
+
+828
+01:53:38.480 --> 01:53:46.470
+hugo bowne-anderson: just congratulations, everyone. What we just built, or executed, right, but understand is, you know.
+
+829
+01:53:46.630 --> 01:53:59.210
+hugo bowne-anderson: a system where there's a Gradio front-end interface, we're enriching our contacts with Llama Index, sending it to a Gemini API, logging and monitoring, and sure, we're in proof-of-concept purgatory, but if we're…
+
+830
+01:53:59.210 --> 01:54:08.750
+hugo bowne-anderson: mindful and principled about it. That's not a big problem, necessarily. The fact that we could do all of this in around 100 lines of code, and then deploy it to modal,
+
+831
+01:54:10.470 --> 01:54:23.669
+hugo bowne-anderson: quite straightforwardly, is incredibly powerful, and when I talk about proof of concept purgatory, I don't mean to understate how amazing this is as well. I do want to say a couple of things up next. We will be,
+
+832
+01:54:23.790 --> 01:54:40.779
+hugo bowne-anderson: you know, the entire next workshop, pretty much, is all about using the LLM APIs directly, prompt engineering, how to prompt, the types of knobs and parameters you can tune, getting structured outputs such as JSON, and validating that. And it's a really, really fun workshop, because I think not…
+
+833
+01:54:40.780 --> 01:54:47.849
+hugo bowne-anderson: enough people appreciate how powerful prompt iteration actually, actually is. And finally.
+
+834
+01:54:47.880 --> 01:54:55.539
+hugo bowne-anderson: We have a survey that we'd love for you to complete. Pastor, would you mind linking to it in Discord?
+
+835
+01:54:56.780 --> 01:55:02.610
+hugo bowne-anderson: And I'd love for you to take the final 5 or so minutes before leaving this call.
+
+836
+01:55:02.710 --> 01:55:06.030
+hugo bowne-anderson: To complete this survey, if you're up for it,
+
+837
+01:55:07.040 --> 01:55:25.719
+hugo bowne-anderson: The survey helps us tailor the coming workshops up to, you know, how the speed of this workshop, feedback on it, and we just want to make sure we've got a wonderful group of people here that we tailor it as much as possible to your needs, and completing this survey.
+
+838
+01:55:25.720 --> 01:55:29.420
+hugo bowne-anderson: allows us to do that. And getting you to do it here.
+
+839
+01:55:29.460 --> 01:55:32.829
+hugo bowne-anderson: Maximizes the chance of you doing it as well.
+
+840
+01:55:34.090 --> 01:55:36.139
+hugo bowne-anderson: But yeah, I…
+
+841
+01:55:36.360 --> 01:55:40.669
+hugo bowne-anderson: I'd love to answer any questions or any reflections or thoughts people may have as well.
+
+842
+01:56:03.930 --> 01:56:07.470
+Natalia Rodnova: I mean, I guess nobody is asking anything, so I'll ask.
+
+843
+01:56:07.470 --> 01:56:08.170
+hugo bowne-anderson: Please!
+
+844
+01:56:08.170 --> 01:56:11.089
+Natalia Rodnova: I'm wondering,
+
+845
+01:56:11.160 --> 01:56:33.549
+Natalia Rodnova: like, I always… I'm always reluctant to use things like Codespaces, so for this class, you know, I do everything on my beautiful, expensive, powerful Mac. So, by the way, if anybody needs help to setting up stuff locally, I can help. But, like, so is there a… so, is there a real benefit to use Codespaces for this class?
+
+846
+01:56:35.190 --> 01:56:44.400
+Natalia Rodnova: not for teaching, but, like, practically. I understand for teaching, of course, because, you know, because you don't want to get into debugging everybody's environment.
+
+847
+01:56:44.630 --> 01:56:47.649
+Natalia Rodnova: But, like, does it get slow?
+
+848
+01:56:47.710 --> 01:56:54.019
+hugo bowne-anderson: Oh, yeah, I would… I wouldn't use Codespaces in production, or anything along… along those lines.
+
+849
+01:56:54.020 --> 01:56:55.960
+Natalia Rodnova: In development, of course not in production.
+
+850
+01:56:55.960 --> 01:57:14.129
+hugo bowne-anderson: Oh, yeah! I mean, yeah, I mean, for example, for you and me to work on a prototype or a codebase together, very much so, because it ensures we have the same environment immediately, right? So, I find it useful for that, and I also think, for the purposes of this course in particular,
+
+851
+01:57:14.420 --> 01:57:30.549
+hugo bowne-anderson: as I said, there's enough to do without getting independency hell and solving package management issues with everyone as well. So a lot of it's pedagogical, but yeah, when collaborating, that's definitely a great way to ensure you have the same environment. I do prefer
+
+852
+01:57:31.790 --> 01:57:36.949
+hugo bowne-anderson: to work locally, though. I mean, I trust my computer more than some abstract thing up in…
+
+853
+01:57:37.760 --> 01:57:39.190
+hugo bowne-anderson: What they call the cloud.
+
+854
+01:57:45.660 --> 01:57:48.579
+oxfor: Does Codespace provide the debug?
+
+855
+01:57:49.240 --> 01:57:51.979
+oxfor: environment that you get with VS Code.
+
+856
+01:57:53.400 --> 01:57:55.370
+hugo bowne-anderson: That's a good question.
+
+857
+01:57:56.430 --> 01:57:59.070
+hugo bowne-anderson: I'm not sure, I'll look into it. I haven't, I haven't used it there.
+
+858
+01:57:59.630 --> 01:58:07.199
+hugo bowne-anderson: And interestingly, when I prepare all this course materials, I don't do it in Codespaces either, so I use VS Code locally.
+
+859
+01:58:09.420 --> 01:58:10.290
+hugo bowne-anderson: What went up to the.
+
+860
+01:58:10.290 --> 01:58:16.440
+oxfor: Yeah, another question, not… about VS Code, but Modal.
+
+861
+01:58:16.610 --> 01:58:23.109
+oxfor: Does it, burn the credits just by existing, or does it burn the credits by being called by prompts?
+
+862
+01:58:26.350 --> 01:58:36.650
+hugo bowne-anderson: So, if you have the application open, it will run for a certain amount of time, and this will be probably more of a question for Ben from Modal, in our second workshop.
+
+863
+01:58:37.190 --> 01:58:48.829
+hugo bowne-anderson: But I know once I close it, it spins it down, so it's not burning any credits then, but if someone has the application open, it may be running the container still.
+
+864
+01:58:50.050 --> 01:58:55.830
+hugo bowne-anderson: So I think when you… yeah, when you open the con… when you open the app, it,
+
+865
+01:58:55.980 --> 01:58:57.420
+hugo bowne-anderson: It spins up the container.
+
+866
+01:58:58.220 --> 01:59:06.360
+brad: I think somebody else had this question as well, just to hit it now, William answered it pretty well. I think it's actually Docker containers that are running in the background anyway, right?
+
+867
+01:59:07.480 --> 01:59:09.230
+hugo bowne-anderson: Oh yeah, yeah, absolutely.
+
+868
+01:59:11.060 --> 01:59:11.990
+oxfor: Thank you.
+
+869
+01:59:13.780 --> 01:59:20.640
+hugo bowne-anderson: Super cool. And also, actually, let me…
+
+870
+01:59:22.170 --> 01:59:24.039
+hugo bowne-anderson: the job they've done at Modal
+
+871
+01:59:24.300 --> 01:59:26.850
+hugo bowne-anderson: With respect to their documentation, and…
+
+872
+01:59:29.980 --> 01:59:35.890
+hugo bowne-anderson: Let me just show you… I'll share my screen one… one more time. I mean, do… yeah, I…
+
+873
+01:59:36.030 --> 01:59:39.700
+hugo bowne-anderson: Ben will talk about this a lot more later this week.
+
+874
+01:59:41.650 --> 01:59:46.730
+hugo bowne-anderson: But… If you look at their example gallery.
+
+875
+01:59:46.920 --> 01:59:55.740
+hugo bowne-anderson: you know, custom pet art from Flux with Hugging Face and Gratio, transcribed speech in batch with Whisper, voice chat with LLMs.
+
+876
+01:59:57.450 --> 02:00:01.299
+hugo bowne-anderson: Serve diffusion, so image generation models.
+
+877
+02:00:02.410 --> 02:00:19.250
+hugo bowne-anderson: make music, rag chat with PDFs, bring images, fast podcast transcriptions, there are just so… deploy a hack and use Slackbot. Incredible. So… and they keep them very much up-to-date, so there's a lot of… a lot of really, really fun stuff, you can use Modal for immediately.
+
+878
+02:00:27.530 --> 02:00:32.770
+hugo bowne-anderson: So, we're at time, everyone. I'm… Super excited to…
+
+879
+02:00:32.950 --> 02:00:47.909
+hugo bowne-anderson: continue in less than, well, in 46 hours with everything about prompt engineering and using APIs, and we'll see you on Discord in the meantime, and just ping us with any questions you may have.
+
+880
+02:00:48.760 --> 02:00:50.429
+hugo bowne-anderson: Thanks for a really fun first workshop.
+
+881
+02:00:53.890 --> 02:00:55.000
+brad: Thanks, Hugo.
+
