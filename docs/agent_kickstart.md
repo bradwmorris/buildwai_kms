@@ -25,4 +25,4 @@ This is an **experiment** to deploy a self-hosted open-weight model on Modal usi
 3. ✅ Create new git branch for your work
 4. ✅ Confirm you understand I need beginner-level explanations
 
-**Only proceed with work after completing the above checklist.**
+**Only proceed with work after completing the above checklist - don't actually create a branch or prd - just confirm with user what you plan to do, then wait for confirmation.**

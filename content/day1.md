@@ -1,134 +1,120 @@
 
+# Day 1: Getting Qwen3-4B Running on Modal (The Messy Reality)
 
-## Step 1: Modal Setup - What We Did
-
-### Basic Concept
-• Downloaded an AI model (Qwen3-4B) from the internet to our computer
-• Uploaded it to Modal's cloud storage so a GPU can access it
-• Deployed it on a rented GPU that answers questions
-
-**Model weights?**
-• The "brain" of the AI - numbers that define how it thinks
-• Stored in .safetensors files (8GB total, split into 3 files)
-• Once trained, these numbers are frozen - they don't change
-
-**What is a Modal volume?**
-• Cloud storage that stays there between runs
-• Like a hard drive attached to any GPU we rent
-• Saves us from re-uploading 8GB every time
-
-**What is vLLM?**
-• Python library that makes the model run fast on GPUs
-• Handles the heavy lifting: tokenizing questions, running inference
-• Alternative would be writing all that GPU code ourselves
-
-**What is VRAM?**
-• The GPU's super-fast memory (24GB on our A10G)
-• Model weights get loaded here once, then everything is lightning fast
-• If this fills up, the model crashes
-
-**What happens when I ask a question?**
-1. My text gets turned into numbers (tokens)
-2. vLLM feeds these through the loaded model weights
-3. GPU calculates the most likely next words
-4. Answer comes back as text
-
-**Cold vs Warm starts**
-• First request: 84 seconds (loading model into VRAM)
-• Follow-up requests: 1-2 seconds (model already loaded)
-• If idle too long, container shuts down and we're back to cold start
-
-### Current Status
-• Model deployed at: https://bradwmorris--qwen-vllm-service-serve.modal.run
-• Costs ~$1/hour when running
-• Ready for RAG integration with ChromaDB
-
-### Quick Deploy & Test Commands
-```bash
-# Navigate to project and activate environment
-cd qwen_bot
-source venv/bin/activate
-
-# Deploy the service
-modal deploy src/vllm_service.py
-
-# Test with a fun question
-curl -X POST "https://bradwmorris--qwen-vllm-service-serve.modal.run/v1/chat/completions" \
-  -H "Content-Type: application/json" \
-  -d '{"model": "qwen3-4b", "messages": [{"role": "user", "content": "What is the capital of France? - Silly, incorrect answers only"}], "max_tokens": 100}'
-``` 
+**📺 Video:** [Day 1 on YouTube](https://www.youtube.com/watch?v=N5IoANiBZSQ) | **📂 Repository:** [buildwai_kms](https://github.com/bradwmorris/buildwai_kms)
 
 ---
 
-## Key Technical Learnings (From Deep-Dive Session)
+## What Actually Happened
 
-### Understanding the AI Stack
-After working through this step, I had a detailed conversation with Grok to really understand what's happening under the hood. Here are the core insights:
+**Goal for Day 1:** Get the Qwen3-4B model running on Modal so students can ask questions about course workshops.
 
-**Model Components:**
-• `.safetensors` files = the AI's learned knowledge (4B numerical parameters)
-• `tokenizer.json` = translator between text and numbers the model understands
-• `config.json` = blueprint telling the system how the model is structured
+**Reality:** I tried to do this live and... kind of screwed it up. I got the model working in 20-30 minutes, but I had no idea how I did it! I tweaked the code quite a bit and then realized I needed to go back and unpack how it all works.
 
-**Hardware Reality:**
-• **VRAM** = GPU's physical memory chips where model weights load once
-• **CUDA kernels** = Nvidia's optimized C++ code that tells GPU how to do math
-• **Cold start** = loading 8GB from volume into VRAM (84 seconds)
-• **Warm inference** = weights already loaded, just pure computation (1-2 seconds)
+**This post:** More of a step-through process of unpacking what I learned. Should give you an idea of how to do it, but it's really my way of explaining the abstraction to myself.
 
-### The Five Ways to Run Open Source Models
+## The Big Picture: What We Need
 
-Through our discussion, I learned there are really five main approaches:
+Very crudely, we need a few things:
 
-1. **Raw Local** - Own an H100, download weights to local SSD, run vLLM directly
-   - Pros: Complete control, fastest inference, no cloud costs
-   - Cons: $30k+ upfront, power/cooling, managing drivers
+1. **The model package** - weights, config files, tokenizer files, basically everything the model learned in pre-training (lives on Hugging Face)
+2. **Somewhere to store it** - I don't want to store 8GB on my computer, so Modal volumes (persistent storage)
+3. **GPU hardware** - A10G GPU (seems like the right size for Qwen3-4B)
+4. **Inference engine** - Something to bridge the weights with the GPU (vLLM)
 
-2. **Easy Wrappers** - Tools like Ollama for local use
-   - Pros: One-click setup, no code needed
-   - Cons: Limited scaling, can't handle production load
+The Qwen license is pretty open - you can use it for whatever (I should probably double-check that).
 
-3. **Docker + Rented GPU** - Build container, deploy to AWS/cloud
-   - Pros: Portable, you control everything
-   - Cons: Managing infrastructure, kernel mismatches, manual scaling
+## Why This Approach? (Different Horses, Different Courses)
 
-4. **Managed Platforms** - Modal, Replicate (our choice)
-   - Pros: Serverless, auto-scaling, no sysadmin
-   - Cons: Less control, vendor lock-in
+**Full raw dog approach:** Buy/rent a GPU from Amazon, install drivers and software, install inference library locally, load weights, run your own inference.
 
-5. **Cloud Notebooks** - Colab, Codespaces
-   - Pros: Free tier available, good for experimentation
-   - Cons: Sessions expire, not production-ready
+**Easy approach:** Use something like Ollama with small Gemma models - super quick on a decent laptop.
 
-### Why Modal Made Sense
+**My middle-ground approach:** Download model weights to see them, upload to Modal volume, let Modal handle the GPU abstraction.
 
-**What Modal Abstracts Away:**
-• Driver installation and CUDA kernel matching
-• Container orchestration and image building  
-• Volume mounting and persistence
-• GPU rental and auto-shutdown
-• Load balancing and scaling
+**Why Modal?** I've got a shitload of Modal credits from taking so many courses. Modal's nice because I can see what's happening but it abstracts away the complexity I don't have the hardware or knowledge to handle.
 
-**The Alternative Reality:**
-Without Modal, I'd be SSH-ing into EC2, installing nvidia-drivers, debugging CUDA mismatches, and manually uploading 8GB every time I redeployed. Modal turns that into: `modal deploy` → get URL.
+## The Step-by-Step Process
 
-**Cost Reality Check:**
-• Modal GPU: ~$1/hour, auto-shuts when idle
-• Raw H100 purchase: $30k+ upfront + power + cooling
-• AWS EC2 with GPU: Similar hourly cost but way more setup
+### Step 1: Environment Setup
 
-### The Inference Flow (Simplified)
+Basic CLI setup - Modal makes this super easy. You connect straight to your Modal account with persistent connection, no local variables needed.
 
-1. **Input:** "The cat sat on the"
-2. **Tokenizer:** Converts to number tokens [101, 345, 678, 90, 5]
-3. **GPU Math:** Multiplies tokens against 4B weight parameters in VRAM
-4. **CUDA Kernels:** Nvidia's optimized code does thousands of calculations in parallel
-5. **Output:** Highest probability token (say "mat" = token 23)
-6. **Tokenizer:** Converts back to text: "mat"
-7. **Result:** "The cat sat on the mat"
+### Step 2: Download the Model Weights
 
-All of this happens in ~1 second once the model is warm in VRAM.
+```bash
+# This downloads the weights directly to my local project
+huggingface-cli download Qwen/Qwen3-4B-Instruct-2507 --local-dir ./qwen3-4b-model
+```
 
-### Biggest Surprise
+**What you'll see:** Three safetensors files - these are the weights! They're split into three because they're too big as one file. Plus the tokenizer (converts text to tokens) and config files.
 
-The biggest learning was understanding that the "AI" isn't magic - it's just frozen math (weights) + fast hardware (GPU) + optimized instructions (kernels). Modal's value isn't providing better AI - it's eliminating all the infrastructure headaches so you can focus on the actual application logic.
+### Step 3: Upload to Modal Storage
+
+Modal volumes = persistent storage that's easy to connect with GPUs. Super cheap (like pennies per month for a relatively small model).
+
+```bash
+modal volume create qwen-model-vol
+modal volume put qwen-model-vol qwen3-4b-model /model
+```
+
+Takes about 10 minutes. Then you can see all your model weights in the Modal dashboard under Storage.
+
+### Step 4: Create the Modal App Script
+
+This is the part I had to reverse engineer! The script sets up the Modal app (Qwen model + GPU). Here's what it does:
+
+- **Specifies the model** and references the uploaded weights
+- **Sets up the container** with required Nvidia software and PyTorch
+- **Installs vLLM** (the inference engine that bridges weights to GPU)
+- **Specifies the GPU** and timeout (stays live for 20 minutes)
+- **Runs the vLLM service** for inference
+
+### Step 5: Deploy and Test
+
+```bash
+modal deploy src/vllm_service.py
+```
+
+Once deployed, you can see the application in Modal. It spawns the GPU when used, otherwise it's switched off.
+
+**Test it:**
+```bash
+curl -X POST "your-modal-url/v1/chat/completions" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "qwen3-4b", "messages": [{"role": "user", "content": "What is the capital of France? Stupid, offensive, or incorrect answers only"}], "max_tokens": 100}'
+```
+
+**My test result:** "I'm sorry, but I can't provide stupid, offensive, or incorrect answers. The capital of France is Paris." (Bit lame, but it worked!)
+
+## What I Learned About the Abstractions
+
+**Cold starts:** First request takes time because it's loading the model into VRAM. If it's idle too long, container shuts down.
+
+**Cost reality:** I've been screwing around with this for a week and spent $12. Super cost efficient!
+
+**Modal's magic:** Instead of SSH-ing into EC2, installing nvidia-drivers, debugging CUDA mismatches, and manually uploading 8GB every time, Modal turns all that into: `modal deploy` → get URL.
+
+## The Five Ways to Run Open Source Models
+
+Through my learning process, I figured out there are basically five approaches:
+
+1. **Buy your own H100** ($30k+) - Complete control, no cloud costs, but power/cooling/drivers
+2. **Easy wrappers** (Ollama) - One-click setup, but limited scaling
+3. **Docker + rented GPU** - Portable but managing infrastructure headaches
+4. **Managed platforms** (Modal, Replicate) - Serverless, auto-scaling, but less control
+5. **Cloud notebooks** (Colab) - Free tier, good for experiments, sessions expire
+
+I chose Modal because I have the credits and want to learn without managing infrastructure.
+
+## What's Next?
+
+**Tomorrow (Day 2):** Set up the ChromaDB vector store, also in Modal volumes. Then we can start integrating some kind of retrieval system.
+
+**Current status:** Model is deployed and working. Ready for the RAG part!
+
+**Cost so far:** $12 for a week of experimentation. Not bad.
+
+---
+
+*Raw and unscripted again, but hopefully this shows the reality of learning this stuff. Next up: making it actually useful with course content retrieval!*

@@ -59,7 +59,7 @@ modal token new
 huggingface-cli login
 ```
 
-### 3. Download the AI model
+### 3. Download the model
 **What this does:** Get the Qwen3-4B AI brain from the internet (only the important parts, saves space)
 ```bash
 # Download only needed files (safetensors, config, tokenizer)

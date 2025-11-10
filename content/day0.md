@@ -1,114 +1,170 @@
-# Day 0: Project Setup & Planning
+# Day 0: Project Setup & My Coding Agent Workflow
 
-## Context: What I'm doing
-/Users/bradleymorris/Desktop/dev/BUILDWAI_KMS/context.md
+*Building an open-source knowledge management system for [Hugo and Stefan's LLM course](https://maven.com/hugo-stefan/building-llm-apps-ds-and-swe-from-first-principles) students - documenting my setup and workflow with coding agents.*
 
-Day0 is project setup. Note - I do not have a background in software engineering, I'm relying heavily on coding agents to help me battle through a lot of the work - so if you're anti-agent or comfortable/ahppy with your current workflow, feel free to skip ahead to day1.  
+**📺 Video:** [Day 0 on YouTube](https://www.youtube.com/watch?v=0GJ3jdUtCgg) | **📂 Repository:** [buildwai_kms](https://github.com/bradwmorris/buildwai_kms)
 
-## Day0 - Timeline
+---
 
-### 1. Project Setup & Documentation
-• Opened Cursor with Claude Code, Codex, and separate Droid agent
-• Set up simple project folder structure and Git repository
-**I'm doing 80%+ communication with SuperWhisper** 
+## What Am I Building and Why?
 
-**File Structure Created:**
+Hey! So I'm building an AI-powered knowledge management system (or "ragbot") for students in Hugo and Stefan's course. I love this course - taking it for the third time actually, and helping the teachers this time.
+
+**The Problem:** We already have pipelines that take workshop transcripts and create wikis for students to recap the workshops. But I wanted to do something built in public, something with an open-source model.
+
+**My Two Motivations:**
+1. **For the course:** Create a knowledge management system for students using workshop transcripts
+2. **For my startup:** I'm building a local knowledge management system and currently just using major vendor APIs (Claude/GPT). I want to integrate open-source models.
+
+**The Credits Situation:** As part of the course, we get Modal credits. I've taken so many courses I have $2,500+ in Modal credits that I've never used. I've never actually deployed an open-source model, so this is my excuse to finally do it!
+
+## My Beginner's Disclaimer
+
+**Important:** I don't have a software engineering background. If you're a software engineer watching this, it might be a bit rough. I'm a beginner leaning heavily on coding agents, trying to do things properly. That's part of why I'm building in public - it forces me to understand what I'm doing instead of producing "slob" (which I've done a lot of).
+
+If you're comfortable with your coding environment and don't like relying on coding agents, you might want to skip ahead to Day 1.  
+
+## My Coding Agent Setup (The Important Part!)
+
+This changes every time I start a new project, but here's my current setup that might be helpful:
+
+### The Three-Agent Approach
+I use **three different agents pointed at the same repo:**
+
+1. **Claude Code** in Cursor (two-pane setup)
+2. **Codex** (also in Cursor) 
+3. **Droid** ([Factory.ai's terminal bench](https://factory.ai/news/terminal-bench)) in a separate window
+
+**Why Droid is tricky:** Unlike Codex and Claude that work within the repo, I have to sit Droid outside the repository and point it in, otherwise it gobbles up too much context and gets screwed. (If anyone has tips for this, please let me know!)
+
+**Why three agents?** Even if I used three instances of Claude Code, having fresh eyes is helpful. Different models are better at different things, and having to explain something three different ways helps me understand it better.
+
+### My Documentation System
+
+**The Context Document:** Similar to a `CLAUDE.md`, but since I'm using three different agents, it's the most compressed representation of my thinking. With coding agents, I always end up saying "more simple, more simple, don't understand, make it more simple" - so we get down to this condensed context document.
+
+**Agent Kickstart:** This is what I copy-paste into each agent before starting work:
+- Read the context document
+- Read the project overview  
+- Create a new Git branch (never work on main)
+- Always create a PR
+- Confirm with me before starting work
+
+### Project Structure I Created
 ```
 BUILDWAI_KMS/
-├── content/           # Daily progress logs (day0.md, day1.md)
+├── content/           # Daily progress logs (this file!)
 ├── docs/             # Project documentation
-│   ├── agent_kickstart.md    # Simple agent instructions
-│   ├── project-overview.md   # Living implementation plan
-│   └── dev/                  # Step-by-step guides
-└── context.md        # High-level project goals
+│   ├── agent_kickstart.md    # What I paste to agents
+│   ├── project-overview.md   # The living plan
+│   └── dev/                  # PR templates
+└── context.md        # High-level compressed goals
 ```
 
-**Documentation Process Established:**
-• Created rules to force simple explanations (agents always overcomplicate)
-• Required agents to read context documents before starting work
-• Established git branch-first workflow
-• Set communication rules: 1-3 sentences max, no jargon, step-by-step
+## The Technical Plan (5-Step Journey to 7-Step)
 
-### 2. Project Planning & Research (lots of Back-and-Forth)
-• Spent hours across multiple agents refining the project approach
-• Researched Modal + vLLM + ChromaDB architecture
-• Found Ben's proven RAG architecture to copy
-• Decided on model selection through extensive discussion
-• I really like Grok voice - so I'll often get Codex to create me a debrief, then go for a walk or do something else with Grok (unhinged mode), to ensure i understand what I'm doing.
+Here's what we figured out after many hours with Claude, Codex, and Droid. **Started with 14 steps, whittled down to 5** (now expanded to 7):
 
-**Model Selection Journey:**
-**Original idea:** GLM 9 billion parameter model  
-**Final decision:** Qwen3-4B-Instruct-2507
+### The Model Decision: Why Qwen3-4B?
 
-**Why we switched:**
-• Fits comfortably on A10G GPU (24GB VRAM)  
-• Better starting point - lots of Modal documentation exists
-• Ben's prototype used the same model (proven approach)
-• Easier to download locally (4GB vs 9GB - wanted to see weight files)
+**Original idea:** I wanted to try a different model, maybe one of the Zhipu models
+**Final decision:** [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) (the "No Think" model)
 
-**Architecture Decision:**
-• Manual route chosen over easy route
-• Download model to local computer first, then upload to Modal
-• Educational value over convenience (wanted hands-on understanding)
+**Why Qwen3-4B?**
+- Fits on the smaller GPU for Modal (A10G with 24GB VRAM)
+- That's what Ben used in his demonstration (so I can annoy him with questions!)
+- The models coming out of China are so good right now
+- 4B parameters, not 3B - perfect size for learning
 
-## 5-Step Implementation Plan Development
+### The Ben Connection 
 
-### Step 1: Learn Modal Fundamentals
-**What:** Manually download/upload Qwen3-4B model to understand volumes
-**Why:** Need to understand how Modal volumes work before building RAG system
-**Key learning:** Modal volumes, large file handling, vLLM deployment
+There's this guy **Ben who gave a guest lecture from Modal** - he's fantastic. He just built and shared an open-source RAG bot that's voice-enabled. Voice might be a bit ambitious for us initially, but maybe we'll get there.
 
-### Step 2: Deploy vLLM Service  
-**What:** Deploy vLLM on A10G GPU using uploaded model from volume
-**Why:** Get basic inference working before adding RAG complexity
-**Key learning:** GPU deployment, vLLM configuration, API endpoints
+**I want to copy his architecture:** He used Qwen + ChromaDB. ChromaDB is also a sponsor of the course, so it's perfect to use ChromaDB as the backend knowledge base for the workshops and embeddings.
 
-### Step 3: Copy Ben's RAG Setup
-**What:** ChromaDB + embeddings for workshop transcripts
-**Why:** Proven architecture reduces risk, focus on learning not inventing
-**Key learning:** Document embedding, vector search, ChromaDB
+**The Plan:** Copy that system without voice at first, then build a simple chat interface. I have a bit of experience with Next.js, so that's probably the route.
 
-### Step 4: Build Simple Text Chat Interface
-**What:** Remove voice components from Ben's frontend, keep chat logic
-**Why:** Text-only is simpler, focus on RAG functionality not UI complexity
-**Key learning:** Frontend integration, API routing
+### My Planning Process
 
-### Step 5: Test RAG System
-**What:** Compare RAG responses vs Claude/GPT responses
-**Why:** Validate the experiment - is self-hosted worth the complexity?
-**Key learning:** Performance metrics, cost analysis, quality comparison
+I like to **spend more time planning** because I'm not great with software engineering. I need to go back and forth many times to make sure I understand each step.
 
-## Technical Architecture Decided
+**Bonus step:** I put the plan into Grok voice mode and go for a walk. Grok's voice mode is really good for hashing out plans!
 
-**Reference:** Ben's Modal voice bot (https://github.com/modal-projects/open-source-av-ragbot)
-**Current:** User → Next.js → Claude/GPT APIs → Response  
-**Target:** User → Next.js → [Route Choice] → Modal RAG System OR Claude/GPT APIs → Response
+**The Process:**
+1. Each step in the overview becomes a PR
+2. Each PR hopefully becomes a day in the project
+3. I drop the kickstart message to an agent
+4. Agent reads context, creates branch, we hash out the plan
+5. I make sure I understand everything top to bottom
 
-**Modal Services:**
-• vLLM inference server (Qwen3-4B on A10G GPU)
-• ChromaDB embedding service (all-minilm-l6-v2)
-• Simple web interface (text-only chat)
+## The Simple 7-Step Plan
 
-## Ready for Step 1
-• Project structure established
-• Process documentation complete  
-• 5-step plan finalized
-• Model selection confirmed: Qwen3-4B-Instruct-2507
-• Ready to learn Modal fundamentals
+**The Goal:** Go from zero to a working knowledge management system that course students can actually use.
 
-## Beginner Questions & Answers
+### Step 1: Learn Modal + Download Qwen Weights
+- Download Qwen3-4B weights from Hugging Face to my local computer
+- Upload to Modal volume (I want to understand how Modal works)
+- **Why manually?** Educational value over convenience - I want to see the weight files!
 
-### 1. What is Hugging Face? Can I download model weights directly?
-**Simple answer:** Hugging Face is like GitHub but for AI models. It's a free website where people share trained AI models. Yes, you can download model weights directly to your computer using their CLI tool or web interface.
+### Step 2: Deploy vLLM Service
+- Get vLLM running with the uploaded model on A10G GPU
+- Test it works with `curl` commands
+- **Goal:** Basic inference endpoint working
 
-### 2. What is Modal? How does it work? Do they own the GPUs?
-**Simple answer:** Modal rents GPUs from cloud providers (like AWS) and makes them super easy to use. You write Python code, they handle the complicated GPU stuff. They don't own GPUs - they're the middleman that makes GPU rental simple.
+### Step 3: Set Up ChromaDB Backend  
+- Copy Ben's ChromaDB + embeddings setup
+- Use all-minilm-l6-v2 for embeddings
+- Ingest workshop transcripts and test search
 
-### 3. What is Qwen3-4B-Instruct? Is it free? Who made it?
-**Simple answer:** Qwen3-4B is an open-source AI model made by Alibaba Cloud. The "4B" means 4 billion parameters (brain connections). "Instruct" means it's trained to follow instructions. It's completely free to use and modify.
+### Step 4: Build Simple Chat Interface
+- Create Next.js frontend (what I know)
+- Route between Modal RAG system OR Claude/GPT APIs
+- **Start simple:** Just text chat, no voice yet
 
-### 4. What is ChromaDB? Is it good for my knowledge system?
-**Simple answer:** ChromaDB is a database that stores documents and finds similar ones quickly. Perfect for knowledge systems - you feed it course content, it helps the AI find relevant information when answering questions.
+### Step 5: Add Evaluation System
+- Integrate Pydantic Logfire for tracking performance
+- Set up dashboards to compare RAG vs API responses
+- **Question:** Is self-hosted worth the complexity?
 
-### 5. What is an A10G GPU? How's it different from H100? Will it run Qwen3-4B?
-**Simple answer:** A10G is a mid-range GPU with 24GB memory, costs ~$1/hour. H100 is high-end with 80GB, costs ~$3/hour. A10G is perfect for Qwen3-4B (only needs ~8GB) - no point paying for overkill.
+### Step 6: Add Voice (The Ambitious Part)
+- Integrate Pipecat framework like Ben's setup
+- Voice-to-voice interaction with <1 second latency
+- **Maybe we'll get there!**
+
+### Step 7: Scale Content Sources
+- Add Discord Q&A from course community  
+- Jupyter notebooks, more course materials
+- Automated refresh pipeline
+
+## My "Dumb" Questions (The Learning Part)
+
+I've shared these embarrassing beginner questions in the repo because they help me understand:
+
+**What is Hugging Face?** I couldn't remember what Hugging Face was, but I'd never actually downloaded weights before.
+
+**How does Modal work? Do they own the GPUs?** Spoiler: They don't own the GPUs. They're also renting GPUs (from AWS/etc.) and making it simple for us.
+
+**Is Qwen3 a reasoning model?** No, it's not a reasoning model. (I was confusing things)
+
+**Can I use tools with it?** And other basic questions that help build understanding.
+
+Yeah, these are really basic questions that are a little embarrassing to share, but that's what you've got to do when you're learning.
+
+## What's Next?
+
+**Day 1:** I'm going to actually download the Qwen weights from Hugging Face and look at them (always wanted to do that!), then upload to Modal volume and get the model running.
+
+**Cost Reality Check:** It's super quick and actually quite cheap. Cost me a couple bucks... actually cost me $12 because I screwed up the initial setup (which I'll share in Day 1).
+
+**For Course Students:** If anybody wants to follow along, you're more than welcome to! I'm open-sourcing everything.
+
+## Resources
+
+- **📺 This explanation:** [Day 0 YouTube Video](https://www.youtube.com/watch?v=0GJ3jdUtCgg)
+- **📂 Follow along:** [GitHub Repository](https://github.com/bradwmorris/buildwai_kms)  
+- **🎓 The course:** [Building LLM Apps: DS and SWE from first principles](https://maven.com/hugo-stefan/building-llm-apps-ds-and-swe-from-first-principles)
+- **🏗️ Ben's voice bot:** [Modal's Low-Latency Voice Bot](https://modal.com/blog/low-latency-voice-bot)
+
+---
+
+*This was raw and unrehersed (as you probably noticed), but hopefully helpful for understanding my beginner's approach to building with AI coding agents. See you in Day 1!*
